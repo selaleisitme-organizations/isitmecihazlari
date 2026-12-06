@@ -5,10 +5,12 @@ import {
 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import SEO from '../components/SEO';
+import { SantaHat, HeaderLights, useChristmasSeason } from '../components/ChristmasTheme';
 import { BUSINESS, seoFor } from '../seo/pages';
 
 export default function Anasayfa() {
   const { t } = useTranslation();
+  const christmasSeason = useChristmasSeason();
   const [hoveredCard, setHoveredCard] = useState(null);
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [currentTestImage, setCurrentTestImage] = useState(0);
@@ -215,6 +217,7 @@ const structuredData = {
 
         {/* Top-right Logo */}
         <div className="fixed top-4 right-6 z-40">
+          <SantaHat />
           <img loading="lazy" decoding="async"
             src="/images/selaleLogo.jpeg"
             alt="Şelale İşitme Merkezi Logosu"
@@ -268,7 +271,7 @@ const structuredData = {
                 </p>
 
                 <div className="flex flex-col sm:flex-row gap-4 justify-center pt-4">
-                  <a href="/randevu" className="group bg-gradient-to-r from-blue-900 to-blue-800 hover:from-blue-800 hover:to-blue-900 text-white font-bold py-4 px-8 rounded-lg transition transform hover:scale-105 flex items-center justify-center gap-2 shadow-xl">
+                  <a href="/randevu" className={`${christmasSeason ? 'xmas-snowcap ' : ''}group bg-gradient-to-r from-blue-900 to-blue-800 hover:from-blue-800 hover:to-blue-900 text-white font-bold py-4 px-8 rounded-lg transition transform hover:scale-105 flex items-center justify-center gap-2 shadow-xl`}>
                     {t("anasayfa.bottomCta.button")}
                     <ChevronRight className="w-5 h-5 group-hover:translate-x-1 transition" />
                   </a>
@@ -283,6 +286,9 @@ const structuredData = {
               </div>
             </div>
           </header>
+
+          {/* New year stripe + string lights (every year 6 Dec – 1 Jan) */}
+          <HeaderLights />
 
           {/* Stats Section */}
           <section className="relative py-16">
