@@ -919,6 +919,13 @@
     }
   ],
   "specialDayClose": "Close",
+  "christmasTheme": {
+    "title": "Happy New Year!",
+    "message": "Wishing you a healthy and peaceful new year.",
+    "reminder": "Start the new year with a hearing check.",
+    "button": "Book an appointment",
+    "close": "Close"
+  },
   "earMouldPage": {
     "eyebrow": "Şelale Hearing · Sarıyer",
     "title": "An Ear Mould Made for Your Ear",

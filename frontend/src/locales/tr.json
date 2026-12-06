@@ -919,6 +919,13 @@
     }
   ],
   "specialDayClose": "Kapat",
+  "christmasTheme": {
+    "title": "Mutlu Yıllar!",
+    "message": "Yeni yılınız sağlık ve huzur dolu olsun.",
+    "reminder": "Yeni yıla işitme kontrolüyle başlayın.",
+    "button": "Randevu Al",
+    "close": "Kapat"
+  },
   "earMouldPage": {
     "eyebrow": "Şelale İşitme · Sarıyer",
     "title": "Kulağınıza Özel Kalıp",

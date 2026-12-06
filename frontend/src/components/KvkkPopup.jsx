@@ -1,5 +1,9 @@
 import React, { useState, useEffect } from "react";
 
+// Other corner widgets (the new year greeting card) wait for this popup:
+// they look for the data-kvkk-popup element and listen for this event.
+export const KVKK_CLOSED_EVENT = "kvkk:closed";
+
 export default function KvkkPopup() {
   const [visible, setVisible] = useState(true);
 
@@ -12,10 +16,14 @@ export default function KvkkPopup() {
   if (!visible) return null;
 
   return (
-    <div className="fixed bottom-6 left-6 z-50 max-w-sm w-[320px] bg-white border border-gray-200 shadow-2xl rounded-2xl p-5 animate-fade-in-up">
+    <div data-kvkk-popup className="fixed bottom-6 left-6 z-50 max-w-sm w-[320px] bg-white border border-gray-200 shadow-2xl rounded-2xl p-5 animate-fade-in-up">
       {/* Close button */}
       <button
-        onClick={() => setVisible(false)}
+        onClick={() => {
+          setVisible(false);
+          // lets other corner widgets take this corner
+          window.dispatchEvent(new Event(KVKK_CLOSED_EVENT));
+        }}
         className="absolute top-2 right-3 text-gray-500 hover:text-gray-800 text-lg font-bold"
         aria-label="Kapat"
       >
