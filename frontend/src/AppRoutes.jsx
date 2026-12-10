@@ -9,6 +9,7 @@ import NotFound from "./pages/NotFound.jsx";
 import OdemePlanlari from "./pages/OdemePlanlari";
 import OnlineTest from "./pages/OnlineTest.jsx";
 import RandevuSistemi from "./pages/RandevuSistemi";
+import AppointmentManagement from "./pages/AppointmentManagement";
 import TerapiProgrami from "./pages/TerapiProgrami";
 import UrunKatalogu from "./pages/UrunKatalogu";
 
@@ -19,6 +20,7 @@ export default function AppRoutes() {
     <Routes>
       <Route path="/" element={<Anasayfa />} />
       <Route path="/randevu" element={<RandevuSistemi />} />
+      <Route path="/randevu-yonet" element={<AppointmentManagement />} />
       <Route path="/urun-katalogu" element={<UrunKatalogu />} />
       <Route path="/kulak-kalibi" element={<KulakKalibi />} />
       <Route path="/terapi-programi" element={<TerapiProgrami />} />

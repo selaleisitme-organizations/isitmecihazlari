@@ -54,6 +54,14 @@ const bookedSlotsLimiter = rateLimit({
 // Limiters run before the routes so blocked requests never reach the database.
 app.post("/api/appointments", bookingLimiter);
 app.get("/api/appointments/booked", bookedSlotsLimiter);
+app.post("/api/appointments/cancel", bookedSlotsLimiter);
+app.post("/api/appointments/manage/:action", bookedSlotsLimiter);
+app.post("/api/appointments/referral-visit", rateLimit({
+  windowMs: 60 * 1000,
+  limit: 60,
+  standardHeaders: "draft-7",
+  legacyHeaders: false,
+}));
 app.use("/api/appointments", appointmentRoutes);
 
 app.get("/", (req, res) => {
