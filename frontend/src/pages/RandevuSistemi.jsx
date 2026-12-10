@@ -1,14 +1,25 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import SEO from '../components/SEO';
 import { seoFor } from '../seo/pages';
 import { ChevronLeft, ChevronRight, Check, Calendar, Clock, User, X, Menu, Phone, MapPin } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import API_BASE_URL from '../config';
 import { useTranslation } from 'react-i18next';
-
+import AppointmentCancellation from '../components/AppointmentCancellation';
+import { trackAppointmentReferral } from '../appointmentReferrals';
+import { appointmentTimes } from '../appointmentTimes';
 
 export default function RandevuSistemi() {
+  const { hash } = useLocation();
+  const token = new URLSearchParams(hash.slice(1)).get('iptal');
+  return token !== null ? <AppointmentCancellation key={token} token={token} /> : <AppointmentForm />;
+}
+
+function AppointmentForm() {
   const { t, i18n } = useTranslation();
+  const { key: pageKey, search } = useLocation();
+  const referral = new URLSearchParams(search).get('ref');
+  const trackedPage = useRef(null);
   const [step, setStep] = useState(1);
   const [selectedDate, setSelectedDate] = useState(null);
   const [selectedTime, setSelectedTime] = useState(null);
@@ -23,10 +34,18 @@ export default function RandevuSistemi() {
     website: ''
   });
   const [submitted, setSubmitted] = useState(false);
+  const [managementLink, setManagementLink] = useState('');
+  const [linkCopied, setLinkCopied] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
   const [bookedTimes, setBookedTimes] = useState([]);
   const [slotsLoading, setSlotsLoading] = useState(false);
+
+  useEffect(() => {
+    if (!referral || trackedPage.current === pageKey) return;
+    trackedPage.current = pageKey;
+    trackAppointmentReferral(referral);
+  }, [pageKey, referral]);
 
   const navLinks = [
     { to: "/", label: t("navigation.home"), active: false },
@@ -43,11 +62,7 @@ export default function RandevuSistemi() {
 
   const localeCode = i18n.language === 'ar' ? 'ar-EG' : i18n.language === 'en' ? 'en-US' : 'tr-TR';
 
-  const timeSlots = [
-    '09:00', '09:30', '10:00', '10:30', '11:00', '11:30',
-    '14:00', '14:30', '15:00', '15:30', '16:00', '16:30',
-    '17:00', '17:30', '18:00'
-  ];
+  const timeSlots = appointmentTimes;
 
   const getDaysInMonth = (date) => {
     return new Date(date.getFullYear(), date.getMonth() + 1, 0).getDate();
@@ -151,14 +166,15 @@ export default function RandevuSistemi() {
     setError('');
     
     const appointmentData = {
-      date: new Date(currentMonth.getFullYear(), currentMonth.getMonth(), selectedDate),
+      date: `${selectedDayKey}T12:00:00+03:00`,
       time: selectedTime,
       name: formData.name,
       phone: formData.phone,
       email: formData.email,
       age: formData.age || '',
       issue: formData.issue || '',
-      website: formData.website
+      website: formData.website,
+      ...(referral ? { referral } : {}),
     };
 
     try {
@@ -171,12 +187,23 @@ export default function RandevuSistemi() {
       });
 
       if (response.ok) {
+        const saved = await response.json().catch(() => ({}));
+        if (saved.managementToken) {
+          setManagementLink(`/randevu-yonet#anahtar=${saved.managementToken}`);
+        }
         setSubmitted(true);
       } else if (response.status === 409) {
+        const conflict = await response.json().catch(() => ({}));
+        if (conflict?.code === "appointment_person_day_conflict") {
+          setError(t("appointmentPage.errors.personDayConflict"));
+          return;
+        }
         // Someone took the slot first: send the user back to pick another one.
         setSelectedTime(null);
         setStep(2);
         setError(t("appointmentPage.errors.slotTaken"));
+      } else if (response.status === 429) {
+        setError(t("appointmentPage.errors.rateLimited"));
       } else {
         setError(t("appointmentPage.errors.createFailed"));
       }
@@ -210,6 +237,29 @@ export default function RandevuSistemi() {
               <strong>{t("appointmentPage.success.time")}</strong> {selectedTime}
             </p>
           </div>
+          {managementLink && (
+            <div className="mb-6 rounded-xl border border-gray-200 p-4 text-sm">
+              <p className="mb-3 text-gray-600">{t("appointmentPage.management.keepLink")}</p>
+              <div className="flex flex-wrap justify-center gap-4">
+                <Link to={managementLink} className="rounded-lg bg-blue-800 px-4 py-2.5 font-semibold text-white hover:bg-blue-900">
+                  {t("appointmentPage.management.open")}
+                </Link>
+                {navigator.clipboard && (
+                  <button type="button" className="font-semibold text-blue-800 underline underline-offset-4"
+                    onClick={async () => {
+                      try {
+                        await navigator.clipboard.writeText(new URL(managementLink, window.location.origin).href);
+                        setLinkCopied(true);
+                      } catch {
+                        setLinkCopied(false);
+                      }
+                    }}>
+                    {t(`appointmentPage.management.${linkCopied ? 'copied' : 'copy'}`)}
+                  </button>
+                )}
+              </div>
+            </div>
+          )}
           <button
             onClick={() => window.location.href = '/'}
             className="bg-linear-to-r from-blue-600 to-purple-600 text-white font-bold py-3 px-8 rounded-lg w-full hover:from-blue-700 hover:to-purple-700 transition"
@@ -563,7 +613,7 @@ export default function RandevuSistemi() {
                 </div>
 
                 {error && (
-                  <div className="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-lg">
+                  <div role="alert" className="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-lg">
                     {error}
                   </div>
                 )}

@@ -80,6 +80,12 @@ for (const [urlPath, page] of Object.entries(PAGES)) {
 await writeFile(path.join(dist, "404.html"), pageHtml(null, NOT_FOUND, { noindex: true, renderPath: "/404" }));
 written.push("404.html");
 
+await writeFile(path.join(dist, "randevu-yonet.html"), pageHtml("/randevu-yonet", {
+  title: `Randevumu yönet | ${SITE_NAME}`,
+  description: "Şelale İşitme randevu yönetimi.",
+}, { noindex: true }));
+written.push("randevu-yonet.html");
+
 // The SSR bundle was only needed to render; it must not be deployed.
 await rm(path.join(root, "dist-server"), { recursive: true, force: true });
 console.log(`prerender: ${SITE_NAME} — wrote ${written.join(", ")}`);
