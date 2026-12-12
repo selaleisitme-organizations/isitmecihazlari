@@ -12,7 +12,7 @@
     "freeHearingTest": "Free Hearing Test",
     "founderName": "Audiologist Şelale Alağaş",
     "founderMessageTitle": "A Message from the Founder: Listen to Your Loved Ones",
-    "founderMessage": "Hearing is not merely the function of a sensory organ; it is also fundamental to our connection with life. When establishing Şelale Hearing Center, our goal was to combine technology with a people-centered approach, bringing clearer sound and renewed confidence into each patient's life. The meaning of life lies in its quality. Your smiles and the light we see in your eyes are our greatest sources of motivation.",
+    "founderMessage": "Hearing is not merely the function of a sensory organ; it is also fundamental to our connection with life. When establishing Selale Hearing Aids, our goal was to combine technology with a people-centered approach, bringing clearer sound and renewed confidence into each patient's life. The meaning of life lies in its quality. Your smiles and the light we see in your eyes are our greatest sources of motivation.",
     "missionTitle": "Our Mission",
     "missionText": "To improve our patients' quality of life, we provide solutions that maximize hearing performance. Our expert team identifies the hearing aid best suited to each individual's hearing loss, programs the device according to their personal needs, and provides continuous support throughout the adaptation process and for as long as the device is used.",
     "visionTitle": "Our Vision",
@@ -28,10 +28,18 @@
     "email": "selalealagas@hotmail.com",
     "address": "Merkez Neighborhood, Sarıyer",
     "earMould": "Custom Ear Moulds",
-    "hearingTest": "Hearing Test at Our Centre"
+    "hearingTest": "Hearing Test at Our Clinic",
+    "sgkShort": "SGK Support",
+    "hearingTestShort": "Hearing Test",
+    "more": "More",
+    "closeMenu": "Close menu",
+    "call": "Call",
+    "callUs": "Call us",
+    "bookShort": "Book Now",
+    "location": "Sarıyer"
   },
   "anasayfa": {
-    "title": "Sarıyer Hearing Aid Center",
+    "title": "Hearing tests, hearing aids and custom ear moulds",
     "heroSubtitle": "Discover technology that transforms your life.",
     "heroQuestion": "Are you ready to hear better?",
     "freeTestButton": "Free Hearing Test",
@@ -46,18 +54,18 @@
       "experienceValue": "35+"
     },
     "about": {
-      "title": "Why Şelale?",
-      "paragraph1": "At Şelale Hearing Center in Sarıyer, we provide services in hearing aid selection, hearing tests and hearing health consultancy. Under the leadership of our founder and Chair of the Board, Audiologist Şelale Alağaş, we assess each person's hearing needs and help them find the solution that suits them. If you are looking for a hearing aid or a hearing center in Istanbul, we welcome you to our center in Sarıyer.",
+      "title": "Why Selale?",
+      "paragraph1": "At Selale Hearing Aids in Sarıyer, we provide services in hearing aid selection, hearing tests and hearing health consultancy. Under the leadership of our founder and Chair of the Board, Audiologist Şelale Alağaş, we assess each person's hearing needs and help them find the solution that suits them. If you are looking for a hearing aid or a hearing center in Istanbul, we welcome you to our center in Sarıyer.",
       "paragraph2": "By keeping up with the latest technological innovations, we bring high-performance hearing aids to you. Our aim is to help you protect your hearing health through accurate information, reliable assessments, and ongoing consultation.",
-      "servicesIntro": "Everyone's hearing needs are different. At Şelale, we offer the following services:",
+      "servicesIntro": "Everyone's hearing needs are different. At Selale, we offer the following services:",
       "services": [
         "Hearing tests",
         "Speech and language therapy",
         "SME and healthcare consultancy",
         "Technical service and maintenance"
       ],
-      "closing": "At Şelale Hearing Center, we offer guidance on hearing aid support under SGK (Turkish Social Security) and on the device supply process. For detailed information on eligibility for SGK support and current payment details, please contact our center in Sarıyer.",
-      "imageAlt": "Why Choose Şelale"
+      "closing": "At Selale Hearing Aids, we offer guidance on hearing aid support under SGK (Turkish Social Security) and on the device supply process. For detailed information on eligibility for SGK support and current payment details, please contact our center in Sarıyer.",
+      "imageAlt": "Why Choose Selale"
     },
     "diseases": {
       "sectionTitle": "Hearing Problems",
@@ -128,7 +136,7 @@
       ]
     },
     "hearingDevices": {
-      "title": "The Importance of Choosing and Using a Hearing Aid in Sarıyer",
+      "title": "The Importance of Choosing and Using a Hearing Aid",
       "description": "Hearing loss is about more than simply being unable to hear sounds. It can have a profound impact on social life, mental health, and overall quality of life. Hearing aids help the brain process sounds again and can restore communication, confidence, and independence. Where you choose to obtain your hearing aid is more important than the brand or model, because your hearing care professional will support your rehabilitation over the years.",
       "benefits": [
         {
@@ -148,24 +156,27 @@
       "closingText": "Early diagnosis and choosing the right hearing aid are among the most effective ways to protect your mental and emotional well-being."
     },
     "hearingTest": {
-      "title": "Hearing Test and Assessment in Sarıyer",
+      "title": "Hearing Test and Assessment",
       "description": "A hearing test is a basic assessment used to evaluate your current hearing levels and ear health. It identifies the frequencies and sound levels at which you may have difficulty hearing. Based on the results, our specialists provide an individualized assessment and, when necessary, recommend a suitable hearing aid or therapy plan. This helps clarify the type of hearing loss and determine the most effective course of action.",
       "appointmentButton": "Book a Hearing Test",
       "startButton": "Start the Free Test",
-      "imageAlt": "Şelale Hearing Center hearing test image",
+      "imageAlt": "Selale Hearing Aids hearing test image",
       "previousImage": "Previous Image",
       "nextImage": "Next Image"
     },
     "contact": {
-      "title": "Sarıyer Şelale Hearing Center: Contact and Directions",
+      "title": "Contact and Directions",
       "informationTitle": "Contact Information",
       "phoneLabel": "Phone",
       "emailLabel": "Email",
       "hoursLabel": "Opening Hours",
       "workingDays": "Monday – Saturday",
       "workingHours": "9:00 AM – 6:00 PM",
-      "mapAlt": "Location of Şelale Hearing Center",
-      "mapButton": "View on Google Maps"
+      "mapAlt": "Location of Selale Hearing Aids",
+      "mapButton": "View on Google Maps",
+      "addressLabel": "Address",
+      "directions": "Get directions",
+      "whatsapp": "Message us on WhatsApp"
     },
     "bottomCta": {
       "title": "Transform Your Life",
@@ -177,7 +188,7 @@
       "message": "Hello, I would like to get information about a hearing test."
     },
     "carousel": {
-      "imageAlt": "Şelale Hearing Center services and work areas image"
+      "imageAlt": "Selale Hearing Aids services and work areas image"
     },
     "faqs": {
       "title": "Frequently Asked Questions",
@@ -203,11 +214,30 @@
           "question": "Is it difficult to get used to hearing aids for the first time?",
           "answer": "Sounds may feel different in the beginning. The adjustment period varies from person to person; most users comfortably adapt within a few weeks."
         }
-      ]
+      ],
+      "help": {
+        "title": "Didn't find your answer?",
+        "text": "Call us or send a WhatsApp message and we will answer your question."
+      }
+    },
+    "badges": {
+      "experience": "35+ years of experience",
+      "sgk": "SGK contracted"
+    },
+    "sgk": {
+      "eyebrow": "Contracted with SGK (Turkish Social Security)",
+      "button": "More about the SGK process"
+    },
+    "deviceTypes": {
+      "button": "See all devices"
+    },
+    "reviews": {
+      "text": "Read what our patients have written on Google, or share your own experience.",
+      "button": "See our Google reviews"
     }
   },
   "audioServis": {
-    "seoTitle": "Hearing Aid Phone Apps | Mobile Control | Şelale Hearing Sarıyer",
+    "seoTitle": "Hearing Aid Phone Apps | Mobile Control | Selale Hearing Aids Sarıyer",
     "seoDescription": "Control your hearing aids from your phone. Explore iOS and Android apps, remote control, sound settings, and lost-device locating.",
     "structuredName": "Hearing Aid Mobile Applications",
     "structuredDescription": "Control your hearing aids using your smartphone. Adjust sound settings, change programs, locate lost devices, and more.",
@@ -222,7 +252,7 @@
     ],
     "menuButton": "Open menu",
     "closeMenu": "Close menu",
-    "logoAlt": "Şelale Hearing Center logo",
+    "logoAlt": "Selale Hearing Aids logo",
     "title": "Phone Applications",
     "intro": "Mobile solutions that help hearing aid users control their devices easily.",
     "app1": {
@@ -267,11 +297,11 @@
     }
   },
   "aboutPage": {
-    "title": "About Şelale Hearing",
+    "title": "About Selale Hearing Aids",
     "intro": "Provides hearing tests, hearing aid fitting, and after-sales support services across all 39 districts and 975 neighborhoods of Istanbul. Our goal is to restore ease and comfort to your daily communication through accurate measurements and precise adjustments.",
     "founderName": "Audiologist Şelale Alağaş",
     "founderMessageTitle": "Founder's Message: Listen to Your Loved Ones",
-    "founderMessage": "\"Hearing is not merely the function of a sensory organ; it is the foundation of our connection with life. When establishing Şelale Hearing Center, our goal was to combine technology with a human-centered approach to add clear sound and renewed confidence to the life of every patient. The meaning of life lies in the quality of living. Your smiles and the light we see in your eyes are our greatest source of motivation.\"",
+    "founderMessage": "\"Hearing is not merely the function of a sensory organ; it is the foundation of our connection with life. When establishing Selale Hearing Aids, our goal was to combine technology with a human-centered approach to add clear sound and renewed confidence to the life of every patient. The meaning of life lies in the quality of living. Your smiles and the light we see in your eyes are our greatest source of motivation.\"",
     "missionTitle": "Our Mission",
     "missionText": "To enhance our patients' quality of life, we offer solutions that elevate hearing performance to the highest level. Our expert team determines the most suitable model for each individual's hearing loss, custom-programs the device, and provides uninterrupted support during the adaptation process and throughout its usage.",
     "visionTitle": "Our Vision",
@@ -283,7 +313,7 @@
     "trustDescription": "Ensures users feel peace of mind in their hearing journey through their belief in the quality, accuracy, and continuity of the device.",
     "personalizedValue": "Personalized Solutions",
     "personalizedDescription": "Aims to deliver the most optimal hearing experience tailored to each individual's level of hearing loss, lifestyle, and needs.",
-    "founderPhotoAlt": "Şelale Hearing founder, Audiologist Şelale Alağaş"
+    "founderPhotoAlt": "Selale Hearing Aids founder, Audiologist Şelale Alağaş"
   },
   "nedenBiz": {
     "title": "Why Should You Choose Us?",
@@ -316,7 +346,7 @@
       "timucin": "Ms. Şelale took very good care of me and continues to provide regular follow-up checks. I recommend this place if you are looking for quality service.",
       "dina": "The best prices. Everything is transparent, and all invoices and documents were provided. I trust this specialist one hundred percent."
     },
-    "ownerReplyTitle": "Şelale Hearing Aids (Owner)",
+    "ownerReplyTitle": "Selale Hearing Aids (Owner)",
     "ownerReply": "Thank you",
     "ctaTitle": "We Are Here for You, Too",
     "ctaDescription": "Take the next step toward better hearing and a more comfortable life.",
@@ -364,30 +394,11 @@
       "SGK pays the amount set according to your report. If the chosen hearing aid costs more, the patient pays the difference.",
       "To receive SGK support for a new hearing aid, the period set by SGK must have passed since the previous one. Ask us for the current period and support amount.",
       "A report is valid for a limited time, so we recommend coming to our centre soon after you receive it."
-    ],
-    "faqTitle": "Frequently asked questions",
-    "faq": [
-      {
-        "q": "Does SGK pay for the whole hearing aid?",
-        "a": "SGK pays the amount set according to your report. If the hearing aid you choose costs more, you pay the difference. We go through the options and prices with you at our centre."
-      },
-      {
-        "q": "Where do I get the SGK report?",
-        "a": "An ear, nose and throat (ENT) specialist at a hospital issues the report after an examination and a hearing test. You can then come to our SGK-contracted centre with it."
-      },
-      {
-        "q": "Do I need to go anywhere else for the SGK procedures?",
-        "a": "No. When you come to our centre with your report, we handle the procedures in the SGK system."
-      },
-      {
-        "q": "How can I pay the amount SGK does not cover?",
-        "a": "You can pay the amount not covered by SGK by credit card. If your card limit is not enough, you can pay the rest in instalments in person at our centre. Call us for details."
-      }
     ]
   },
   "onlineTest": {
     "seo": {
-      "title": "Free Online Hearing Test | Şelale Hearing Center Sarıyer Istanbul",
+      "title": "Free Online Hearing Test | Selale Hearing Aids Sarıyer Istanbul",
       "description": "Free online hearing test in Sarıyer, Istanbul. Hearing loss screening, audiogram, and hearing aid consultation. Take the test and book an appointment. ☎️ 0532 275 24 14",
       "keywords": "hearing test, online hearing test, free hearing test, hearing loss test, audiogram, hearing aids, Sarıyer hearing center, Istanbul hearing test, hearing problems, ear test, hearing test Turkey"
     },
@@ -449,11 +460,11 @@
   },
   "appointmentPage": {
     "seo": {
-      "title": "Book an Appointment | Şelale Hearing Center Sarıyer Istanbul",
-      "description": "Book an online appointment for a hearing test or consultation at Şelale Hearing Center."
+      "title": "Book an Appointment | Selale Hearing Aids Sarıyer Istanbul",
+      "description": "Book an online appointment for a hearing test or consultation at Selale Hearing Aids."
     },
     "header": {
-      "title": "Hearing Test and Appointment in Sarıyer",
+      "title": "Hearing Test and Appointment",
       "description": "Schedule an appointment for your hearing test"
     },
     "steps": {
@@ -496,7 +507,8 @@
       "issuePlaceholder": "Briefly describe your hearing problem...",
       "required": "Required field",
       "requiredFieldsError": "Please fill in all required fields.",
-      "invalidEmail": "Please enter a valid email address."
+      "invalidEmail": "Please enter a valid email address.",
+      "optional": "optional"
     },
     "buttons": {
       "continue": "Continue",
@@ -521,17 +533,17 @@
   },
   "therapyPage": {
     "seo": {
-      "title": "Auditory Rehabilitation and Therapy Program | Şelale Hearing Center Istanbul",
+      "title": "Auditory Rehabilitation and Therapy Program | Selale Hearing Aids Istanbul",
       "description": "Personalized auditory rehabilitation programs for hearing aid users in Sarıyer, Istanbul. Improve your hearing, understanding, and communication skills. Call for an appointment: +90 532 275 24 14.",
-      "keywords": "auditory rehabilitation, hearing therapy, hearing aid training, speech therapy, hearing loss management, rehabilitation program, audiology, hearing aids, Şelale Hearing Center"
+      "keywords": "auditory rehabilitation, hearing therapy, hearing aid training, speech therapy, hearing loss management, rehabilitation program, audiology, hearing aids, Selale Hearing Aids"
     },
     "menu": {
       "title": "Menu",
       "open": "Open menu",
       "close": "Close menu",
-      "logoAlt": "Şelale Hearing Center Logo"
+      "logoAlt": "Selale Hearing Aids Logo"
     },
-    "title": "Auditory Rehabilitation in Sarıyer",
+    "title": "Auditory Rehabilitation",
     "paragraph1": "Addressing hearing difficulties involves more than simply fitting a hearing aid. Lasting success comes from supporting the process with appropriate rehabilitation methods. Hearing rehabilitation aims not only to improve hearing, but also to help individuals regain understanding and effective communication skills.",
     "paragraph2": "During auditory rehabilitation, the person experiencing hearing loss remains at the center of the process. Active patient participation is essential when setting goals and choosing the most suitable solutions. After the assessment, a personalized hearing loss management plan is created. This plan helps the patient take an active role in protecting and improving their hearing.",
     "paragraph3": "Rehabilitation does more than improve hearing; it can also support a person's quality of life. Regular device follow-ups, maintenance, and rehabilitation are carefully managed by the hearing center where the device was obtained.",
@@ -541,14 +553,14 @@
   },
   "urunKatalogu": {
     "seo": {
-      "title": "Hearing Aid Prices and Models 2024 | Şelale Hearing Sarıyer",
+      "title": "Hearing Aid Prices and Models 2024 | Selale Hearing Aids Sarıyer",
       "description": "The latest technology hearing aid prices and models. Invisible in-canal, behind-the-ear, and rechargeable devices. Sarıyer hearing center catalog.",
       "keywords": "hearing aid, hearing aids, hearing aid prices, earphone prices, invisible hearing aid, in-canal hearing aid, behind-the-ear hearing aid, sariyer hearing, istanbul hearing aid, phonak, signia, widex, ear device, hearing device, hearing test, bluetooth hearing aid, rechargeable hearing aid"
     },
     "structuredData": {
       "name": "Hearing Aid Models and Prices",
-      "description": "The latest technology RIC, BTE, CIC, and invisible hearing aids at Sarıyer Şelale Hearing Center. Bluetooth and rechargeable models.",
-      "providerName": "Şelale Hearing Center",
+      "description": "The latest technology RIC, BTE, CIC, and invisible hearing aids at Selale Hearing Aids in Sarıyer. Bluetooth and rechargeable models.",
+      "providerName": "Selale Hearing Aids",
       "items": [
         "Behind-The-Ear (BTE) Hearing Aids",
         "Completely-in-Canal (CIC/IIC) Invisible Devices",
@@ -557,7 +569,7 @@
       ]
     },
     "header": {
-      "title": "Hearing Aid Models in Sarıyer",
+      "title": "Hearing Aid Models",
       "subtitle": "Discover the latest hearing aids"
     },
     "categories": {
@@ -927,7 +939,7 @@
     "close": "Close"
   },
   "earMouldPage": {
-    "eyebrow": "Şelale Hearing · Sarıyer",
+    "eyebrow": "Selale Hearing Aids · Sarıyer",
     "title": "An Ear Mould Made for Your Ear",
     "intro": "Many hearing aids are fitted with ready-made, numbered silicone domes: the closest of a few sizes is chosen. We take an impression of your ear instead and fit your hearing aid with a mould made only for the shape of your ear canal. After the purchase, we keep looking after your mould and hearing aid and follow your adaptation together with you.",
     "whatTitle": "What is an ear mould?",
@@ -976,30 +988,15 @@
       "If the sound opening gets blocked, do not try to clear it yourself; we will clean it at our centre.",
       "The shape of the ear can change over time. If the mould feels loose or uncomfortable, come in for a check; we will make a new one if needed."
     ],
-    "faqTitle": "Frequently asked questions",
-    "faq": [
-      {
-        "q": "What does taking an ear impression feel like?",
-        "a": "A soft material is placed in your ear canal and left for a few minutes. You may feel slight fullness in the ear; it takes only a short time."
-      },
-      {
-        "q": "Why do you use a mould instead of a ready-made dome?",
-        "a": "Every ear canal is different. A mould made from an impression of your ear is prepared so that the hearing aid sits more securely and suits your ear."
-      },
-      {
-        "q": "When should my mould be replaced?",
-        "a": "Come in for a check when the mould feels loose, becomes uncomfortable or whistling increases. We also check your mould at regular maintenance visits."
-      }
-    ],
     "ctaTitle": "Let us find the right solution for your ear together",
     "ctaText": "Book an appointment for a hearing test and an ear mould, or give us a call.",
     "ctaButton": "Book an appointment",
     "ctaPhone": "0532 275 24 14"
   },
   "hearingTestPage": {
-    "eyebrow": "Şelale Hearing · Sarıyer",
-    "title": "Hearing Test at Our Centre",
-    "intro": "A hearing test shows which sounds you struggle with and how much. Based on the result, we decide together whether you need a hearing aid and, if so, which type suits you. We do the test in a quiet test room at our centre in Sarıyer.",
+    "eyebrow": "Selale Hearing Aids · Sarıyer",
+    "title": "Hearing Test at Our Clinic",
+    "intro": "A hearing test shows which sounds you struggle with and how much. Based on the result, we decide together whether you need a hearing aid and, if so, which type suits you. We do the test in a quiet test room at our clinic in Sarıyer.",
     "signsTitle": "When should you have a hearing test?",
     "signs": [
       "You turn the TV or phone up louder than before",
@@ -1041,30 +1038,25 @@
     ],
     "priceNote": "Detailed tests are paid. Call us for prices and details.",
     "onlineTitle": "Would you like a first idea from home?",
-    "onlineText": "Our free online test on this site gives you a first idea in a few minutes. It does not replace the test at our centre.",
+    "onlineText": "Our free online test on this site gives you a first idea in a few minutes. It does not replace the test at our clinic.",
     "onlineButton": "Start the online test",
-    "faqTitle": "Frequently asked questions",
-    "faq": [
-      {
-        "q": "Does a hearing test hurt?",
-        "a": "No. You listen to sounds through headphones and signal when you hear them; nothing is done inside your ear."
-      },
-      {
-        "q": "When do I get the result?",
-        "a": "After the test we go through the results with you on an audiogram."
-      },
-      {
-        "q": "Is the online test enough?",
-        "a": "The online test gives a first idea; a full assessment needs the test in a quiet room at our centre."
-      },
-      {
-        "q": "Is the hearing test paid?",
-        "a": "Detailed tests are paid. Call us for prices and details."
-      }
-    ],
     "ctaTitle": "Book a hearing test",
     "ctaText": "Book a day and time that suits you online, or give us a call.",
     "ctaButton": "Book an appointment",
     "ctaPhone": "0532 275 24 14"
+  },
+  "footer": {
+    "pages": "Pages",
+    "contact": "Contact",
+    "hours": "Opening Hours",
+    "privacy": "Personal data notice (KVKK, in Turkish)",
+    "patientNotice": "Patient information notice (in Turkish)",
+    "rights": "All rights reserved."
+  },
+  "kvkk": {
+    "title": "Protection of Your Personal Data",
+    "text": "Under the Turkish data protection law (KVKK), your data is processed only for healthcare services, invoicing and legal obligations.",
+    "details": "More information",
+    "accept": "Got it"
   }
 }

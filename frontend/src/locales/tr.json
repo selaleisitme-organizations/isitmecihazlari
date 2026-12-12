@@ -12,7 +12,7 @@
     "freeHearingTest": "Ücretsiz İşitme Testi",
     "founderName": "Ody. Şelale Alağaş",
     "founderMessageTitle": "Kurucu Mesajı: Sevdiklerinize Kulak Verin",
-    "founderMessage": "İşitme, sadece bir duyu organının işlevi değil, aynı zamanda yaşamla kurduğumuz bağın temelidir. Şelale İşitme Merkezi'ni kurarken hedefimiz, teknolojiyi insan odaklı bir yaklaşımla birleştirerek her hastamızın hayatına berrak bir ses ve yeni bir güven katmaktı. Hayatın anlamı yaşam kalitesinde gizlidir. Sizlerin gülümsemesi ve gözlerinizde gördüğümüz ışık bizim en büyük motivasyon kaynağımızdır.",
+    "founderMessage": "İşitme, sadece bir duyu organının işlevi değil, aynı zamanda yaşamla kurduğumuz bağın temelidir. Selale İşitme Cihazları'nı kurarken hedefimiz, teknolojiyi insan odaklı bir yaklaşımla birleştirerek her hastamızın hayatına berrak bir ses ve yeni bir güven katmaktı. Hayatın anlamı yaşam kalitesinde gizlidir. Sizlerin gülümsemesi ve gözlerinizde gördüğümüz ışık bizim en büyük motivasyon kaynağımızdır.",
     "missionTitle": "Kurumsal Misyonumuz",
     "missionText": "Hastalarımızın yaşam kalitesini artırmak için, işitme performansını en üst seviyeye taşıyacak çözümler sunuyoruz. Uzman ekibimiz, bireyin işitme kaybına en uygun modeli belirleyerek cihazı kişiye özel olarak programlar, adaptasyon süreci ve kullanıldığı süre boyunca kesintisiz destek sağlar.",
     "visionTitle": "Kurumsal Vizyonumuz",
@@ -28,10 +28,18 @@
     "email": "selalealagas@hotmail.com",
     "address": "Merkez Mah., Sarıyer",
     "earMould": "Kulağa Özel Kalıp",
-    "hearingTest": "Merkezde İşitme Testi"
+    "hearingTest": "Klinikte İşitme Testi",
+    "sgkShort": "SGK",
+    "hearingTestShort": "İşitme Testi",
+    "more": "Daha Fazla",
+    "closeMenu": "Menüyü kapat",
+    "call": "Ara",
+    "callUs": "Bizi arayın",
+    "bookShort": "Randevu Al",
+    "location": "Sarıyer"
   },
   "anasayfa": {
-    "title": "Sarıyer İşitme Cihazı Merkezi",
+    "title": "İşitme testi, işitme cihazı ve kulağa özel kalıp",
     "heroSubtitle": "Hayatınızı değiştiren teknoloji ile tanışın.",
     "heroQuestion": "Daha iyi duymaya hazır mısınız?",
     "freeTestButton": "Ücretsiz İşitme Testi",
@@ -46,18 +54,18 @@
       "experienceValue": "35+"
     },
     "about": {
-      "title": "Neden Şelale?",
-      "paragraph1": "Şelale İşitme Merkezi olarak Sarıyer'de işitme cihazı seçimi, işitme testleri ve işitme sağlığı danışmanlığı alanlarında hizmet sunuyoruz. Kurucumuz ve Yönetim Kurulu Başkanımız Ody. Şelale Alağaş önderliğinde, bireylerin işitme ihtiyaçlarını değerlendirerek kendilerine uygun çözümleri belirlemelerine yardımcı oluyoruz. İstanbul'da işitme cihazı ve işitme merkezi arayanları Sarıyer'deki merkezimize bekliyoruz.",
+      "title": "Neden Selale?",
+      "paragraph1": "Selale İşitme Cihazları olarak Sarıyer'de işitme cihazı seçimi, işitme testleri ve işitme sağlığı danışmanlığı alanlarında hizmet sunuyoruz. Kurucumuz ve Yönetim Kurulu Başkanımız Ody. Şelale Alağaş önderliğinde, bireylerin işitme ihtiyaçlarını değerlendirerek kendilerine uygun çözümleri belirlemelerine yardımcı oluyoruz. İstanbul'da işitme cihazı ve işitme merkezi arayanları Sarıyer'deki merkezimize bekliyoruz.",
       "paragraph2": "Teknolojinin sunduğu en son yenilikleri takip ederek, yüksek performanslı işitme cihazlarını sizlerle buluşturuyoruz. Amacımız doğru bilgilendirme, güvenilir testler ve sürekli danışmanlık ile kulak sağlığınızı korumanıza yardımcı olmaktır.",
-      "servicesIntro": "Her bireyin işitme durumu farklıdır. Şelale'de verdiğimiz hizmetler:",
+      "servicesIntro": "Her bireyin işitme durumu farklıdır. Selale'de verdiğimiz hizmetler:",
       "services": [
         "İşitme testleri",
         "Konuşma ve dil terapisi",
         "KOBİ ve sağlık danışmanlığı",
         "Teknik servis ve bakım hizmetleri"
       ],
-      "closing": "Şelale İşitme Merkezi olarak SGK kapsamında işitme cihazı desteği ve cihaz temin süreci hakkında danışmanlık sunuyoruz. SGK desteğinden yararlanma koşulları ve güncel ödeme bilgileri hakkında detaylı bilgi almak için Sarıyer merkezimizle iletişime geçebilirsiniz.",
-      "imageAlt": "Neden Şelale"
+      "closing": "Selale İşitme Cihazları olarak SGK kapsamında işitme cihazı desteği ve cihaz temin süreci hakkında danışmanlık sunuyoruz. SGK desteğinden yararlanma koşulları ve güncel ödeme bilgileri hakkında detaylı bilgi almak için Sarıyer merkezimizle iletişime geçebilirsiniz.",
+      "imageAlt": "Neden Selale"
     },
     "diseases": {
       "sectionTitle": "İşitme Problemleri",
@@ -128,7 +136,7 @@
       ]
     },
     "hearingDevices": {
-      "title": "Sarıyer'de İşitme Cihazı Seçimi ve Kullanımının Önemi",
+      "title": "İşitme Cihazı Seçiminin ve Kullanımının Önemi",
       "description": "İşitme kaybı sadece sesleri duymakla ilgili değildir. Sosyal yaşam, zihinsel sağlık ve genel yaşam kalitesi üzerinde derin etkiler bırakabilir. İşitme cihazları, beynin sesleri yeniden işlemesine yardımcı olur ve iletişimi, özgüveni ve bağımsızlığı geri kazandırır. İşitme cihazını almayı tercih ettiğiniz yer markadan ve modelden daha önemlidir. Çünkü uzun yıllar rehabilitasyonunuzu sağlayacak işitme sağlığı uzmanınızdır.",
       "benefits": [
         {
@@ -148,24 +156,27 @@
       "closingText": "Erken tanı ve doğru işitme cihazı seçimi, hem zihinsel hem duygusal sağlığınızı korumanın en etkili yoludur."
     },
     "hearingTest": {
-      "title": "Sarıyer'de İşitme Testi ve Değerlendirme",
+      "title": "İşitme Testi ve Değerlendirme",
       "description": "İşitme testi, mevcut işitme seviyenizi ve kulak sağlığınızı değerlendirmek için yapılan temel bir ölçümdür. Bu test sayesinde hangi frekanslarda ve ses düzeylerinde zorlandığınız belirlenir. Sonuçlara göre uzmanlarımız size özel bir değerlendirme sunar ve gerekirse uygun işitme cihazı veya terapi planı önerilir. Böylece hem işitme kaybınızın türü netleşir hem de en verimli çözüm yolu belirlenir.",
       "appointmentButton": "Test İçin Randevu Al",
       "startButton": "Ücretsiz Testi Başla",
-      "imageAlt": "Şelale İşitme Merkezi işitme testi görseli",
+      "imageAlt": "Selale İşitme Cihazları işitme testi görseli",
       "previousImage": "Önceki Görsel",
       "nextImage": "Sonraki Görsel"
     },
     "contact": {
-      "title": "Sarıyer Şelale İşitme Merkezi İletişim ve Ulaşım",
+      "title": "İletişim ve Ulaşım",
       "informationTitle": "İletişim Bilgileri",
       "phoneLabel": "Telefon",
       "emailLabel": "E-posta",
       "hoursLabel": "Çalışma Saatleri",
       "workingDays": "Pazartesi - Cumartesi",
       "workingHours": "09:00 - 18:00",
-      "mapAlt": "Şelale İşitme Merkezi Konumu",
-      "mapButton": "Google Haritalarda Gör"
+      "mapAlt": "Selale İşitme Cihazları Konumu",
+      "mapButton": "Google Haritalarda Gör",
+      "addressLabel": "Adres",
+      "directions": "Yol tarifi al",
+      "whatsapp": "WhatsApp'tan yazın"
     },
     "bottomCta": {
       "title": "Hayatınızı Değiştirin",
@@ -177,7 +188,7 @@
       "message": "Merhaba, işitme testi için bilgi almak istiyorum."
     },
     "carousel": {
-      "imageAlt": "Şelale İşitme Merkezi hizmet ve çalışma alanları görseli"
+      "imageAlt": "Selale İşitme Cihazları hizmet ve çalışma alanları görseli"
     },
     "faqs": {
       "title": "Sıkça Sorulan Sorular",
@@ -203,11 +214,30 @@
           "question": "İlk kez işitme cihazı kullanırken alışmak zor olur mu?",
           "answer": "İlk günlerde sesler farklı gelebilir. Alışma süreci kişiden kişiye değişir; çoğu kullanıcı birkaç hafta içinde cihazına ve seslere giderek daha rahat uyum sağlar."
         }
-      ]
+      ],
+      "help": {
+        "title": "Aradığınız cevabı bulamadınız mı?",
+        "text": "Bizi arayın ya da WhatsApp'tan yazın, sorunuzu yanıtlayalım."
+      }
+    },
+    "badges": {
+      "experience": "35+ yıl deneyim",
+      "sgk": "SGK anlaşmalı"
+    },
+    "sgk": {
+      "eyebrow": "SGK anlaşmalı merkez",
+      "button": "SGK sürecinin ayrıntıları"
+    },
+    "deviceTypes": {
+      "button": "Tüm cihazları inceleyin"
+    },
+    "reviews": {
+      "text": "Hastalarımızın Google'da yazdığı yorumları okuyabilir, siz de kendi deneyiminizi paylaşabilirsiniz.",
+      "button": "Google yorumlarını görün"
     }
   },
   "audioServis": {
-    "seoTitle": "İşitme Cihazı Telefon Uygulamaları | Mobil Kontrol | Şelale İşitme Sarıyer",
+    "seoTitle": "İşitme Cihazı Telefon Uygulamaları | Mobil Kontrol | Selale İşitme Cihazları Sarıyer",
     "seoDescription": "İşitme cihazınızı telefonunuzdan kontrol edin. iOS ve Android uygulamaları, uzaktan kumanda, ses ayarları, kayıp cihaz bulma.",
     "structuredName": "İşitme Cihazı Mobil Uygulamaları",
     "structuredDescription": "İşitme cihazlarınızı akıllı telefonunuzdan kontrol edin. Ses ayarları, program değiştirme, kayıp cihaz bulma ve daha fazlası.",
@@ -222,7 +252,7 @@
     ],
     "menuButton": "Menüyü aç",
     "closeMenu": "Menüyü kapat",
-    "logoAlt": "Şelale İşitme Merkezi logosu",
+    "logoAlt": "Selale İşitme Cihazları logosu",
     "title": "Telefon Uygulamaları",
     "intro": "İşitme cihazı kullanıcılarının cihazlarını kolaylıkla kontrol etmesini sağlayan mobil çözümler.",
     "app1": {
@@ -267,11 +297,11 @@
     }
   },
   "aboutPage": {
-    "title": "Şelale İşitme Hakkında",
+    "title": "Selale İşitme Cihazları Hakkında",
     "intro": "İstanbul'un 39 ilçesinde ve 975 mahallesinde işitme testi, işitme cihazı uygulaması ve satış sonrası destek hizmeti sunar. Amacımız, doğru ölçüm ve doğru uyumlandırmayla günlük iletişiminizi yeniden rahat hale getirmektir.",
     "founderName": "Ody. Şelale Alağaş",
     "founderMessageTitle": "Kurucu Mesajı: Sevdiklerinize Kulak Verin",
-    "founderMessage": "\"İşitme, sadece bir duyu organının işlevi değil, aynı zamanda yaşamla kurduğumuz bağın temelidir. Şelale İşitme Merkezi'ni kurarken hedefimiz, teknolojiyi insan odaklı bir yaklaşımla birleştirerek her hastamızın hayatına berrak bir ses ve yeni bir güven katmaktı. Hayatın anlamı yaşam kalitesinde gizlidir. Sizlerin gülümsemesi ve gözlerinizde gördüğümüz ışık bizim en büyük motivasyon kaynağımızdır.\"",
+    "founderMessage": "\"İşitme, sadece bir duyu organının işlevi değil, aynı zamanda yaşamla kurduğumuz bağın temelidir. Selale İşitme Cihazları'nı kurarken hedefimiz, teknolojiyi insan odaklı bir yaklaşımla birleştirerek her hastamızın hayatına berrak bir ses ve yeni bir güven katmaktı. Hayatın anlamı yaşam kalitesinde gizlidir. Sizlerin gülümsemesi ve gözlerinizde gördüğümüz ışık bizim en büyük motivasyon kaynağımızdır.\"",
     "missionTitle": "Kurumsal Misyonumuz",
     "missionText": "Hastalarımızın yaşam kalitesini artırmak için, işitme performansını en üst seviyeye taşıyacak çözümler sunuyoruz. Uzman ekibimiz, bireyin işitme kaybına en uygun modeli belirleyerek cihazı kişiye özel olarak programlar, adaptasyon süreci ve kullanıldığı süre boyunca kesintisiz destek sağlar.",
     "visionTitle": "Kurumsal Vizyonumuz",
@@ -283,7 +313,7 @@
     "trustDescription": "Kullanıcıların cihazın kalitesine, doğruluğuna ve sürekliliğine olan inancıyla işitme yolculuklarında huzur duymalarını sağlar.",
     "personalizedValue": "Kişiye Özel Çözümler",
     "personalizedDescription": "Her bireyin işitme kayıp düzeyi, yaşam tarzı ve ihtiyaçlarına en uygun işitme deneyimini sunmayı amaçlar.",
-    "founderPhotoAlt": "Şelale İşitme kurucusu Ody. Şelale Alağaş"
+    "founderPhotoAlt": "Selale İşitme Cihazları kurucusu Ody. Şelale Alağaş"
   },
   "nedenBiz": {
     "title": "Neden Bizi Seçmelisiniz?",
@@ -316,7 +346,7 @@
       "timucin": "Şelale hanım çok iyi şekilde ilgilendi, devamlı olarak kontrol de sağlıyor. Eğer kaliteli hizmet istiyorsanız burayı öneririm.",
       "dina": "En güzel fiyatlar. Her şey şeffaf, tüm faturalar ve belgeler sunuldu. Bu uzmana yüzde yüz güveniyorum"
     },
-    "ownerReplyTitle": "Şelale İşitme Cihazları (Sahibi)",
+    "ownerReplyTitle": "Selale İşitme Cihazları (Sahibi)",
     "ownerReply": "Teşekkür ederiz",
     "ctaTitle": "Sizin İçin de Buradayız",
     "ctaDescription": "Kaliteli duyum ve yaşam konforunuz için adım atın.",
@@ -364,30 +394,11 @@
       "SGK, rapora göre belirlenen tutarı öder. Seçilen cihazın fiyatı bu tutarın üzerindeyse aradaki farkı hasta öder.",
       "SGK katkısıyla yeni cihaz alabilmek için önceki cihazın üzerinden SGK'nın belirlediği sürenin geçmiş olması gerekir. Güncel süreyi ve katkı tutarını bize sorabilirsiniz.",
       "Raporun geçerlilik süresi sınırlıdır; raporunuzu aldıktan sonra merkezimize gecikmeden başvurmanızı öneririz."
-    ],
-    "faqTitle": "Sık sorulan sorular",
-    "faq": [
-      {
-        "q": "SGK işitme cihazının tamamını öder mi?",
-        "a": "SGK, rapora göre belirlenen tutarı öder. Seçtiğiniz cihazın fiyatı bu tutarı aşarsa aradaki farkı siz ödersiniz. Size uygun seçenekleri ve fiyatları merkezimizde birlikte değerlendiriyoruz."
-      },
-      {
-        "q": "SGK raporunu nereden alırım?",
-        "a": "Raporu hastanede kulak burun boğaz (KBB) uzmanı, muayene ve işitme testinden sonra düzenler. Raporunuzla SGK anlaşmalı merkezimize başvurabilirsiniz."
-      },
-      {
-        "q": "SGK işlemleri için ayrıca bir yere gitmem gerekiyor mu?",
-        "a": "Hayır. Raporunuzla merkezimize geldiğinizde SGK sistemindeki işlemleri biz yapıyoruz."
-      },
-      {
-        "q": "SGK'nın karşılamadığı tutarı nasıl ödeyebilirim?",
-        "a": "SGK katkısının dışında kalan tutarı kredi kartıyla ödeyebilirsiniz. Kartınızın limiti yetmezse kalan tutarı merkezimizde elden taksitlerle ödeyebilirsiniz. Ayrıntılar için bizi arayabilirsiniz."
-      }
     ]
   },
   "onlineTest": {
     "seo": {
-      "title": "Ücretsiz Online İşitme Testi | Şelale İşitme Merkezi Sarıyer İstanbul",
+      "title": "Ücretsiz Online İşitme Testi | Selale İşitme Cihazları Sarıyer İstanbul",
       "description": "İstanbul Sarıyer'de ücretsiz online işitme testi. İşitme kaybı testi, odyogram ve işitme cihazı danışmanlığı. Hemen test olun, randevu alın. ☎️ 0532 275 24 14",
       "keywords": "işitme testi, çevrimiçi işitme testi, online işitme testi, ücretsiz işitme testi, işitme kaybı testi, odyogram, işitme cihazı, Sarıyer işitme merkezi, İstanbul işitme testi, işitme problemi, kulak testi, hearing test turkey, hearing test"
     },
@@ -449,11 +460,11 @@
   },
   "appointmentPage": {
     "seo": {
-      "title": "Randevu Alın | Şelale İşitme Merkezi Sarıyer İstanbul",
-      "description": "Şelale İşitme Merkezi'nde işitme testi ve danışmanlık için online randevu oluşturun."
+      "title": "Randevu Alın | Selale İşitme Cihazları Sarıyer İstanbul",
+      "description": "Selale İşitme Cihazları'nda işitme testi ve danışmanlık için online randevu oluşturun."
     },
     "header": {
-      "title": "Sarıyer İşitme Testi ve Randevu",
+      "title": "İşitme Testi ve Randevu",
       "description": "İşitme testiniz için bir randevu oluşturun"
     },
     "steps": {
@@ -496,7 +507,8 @@
       "issuePlaceholder": "İşitme probleminiz hakkında kısaca bilgi verin...",
       "required": "Zorunlu alan",
       "requiredFieldsError": "Lütfen tüm zorunlu alanları doldurunuz.",
-      "invalidEmail": "Lütfen geçerli bir e-posta adresi giriniz."
+      "invalidEmail": "Lütfen geçerli bir e-posta adresi giriniz.",
+      "optional": "isteğe bağlı"
     },
     "buttons": {
       "continue": "Devam Et",
@@ -521,17 +533,17 @@
   },
   "therapyPage": {
     "seo": {
-      "title": "İşitsel Rehabilitasyon ve Terapi Programı | Şelale İşitme Merkezi İstanbul",
+      "title": "İşitsel Rehabilitasyon ve Terapi Programı | Selale İşitme Cihazları İstanbul",
       "description": "İstanbul Sarıyer'de işitme cihazı kullananlar için özel işitsel rehabilitasyon programları. Duyma, anlama ve iletişim becerilerinizi geliştirin. Randevu için arayın: 0532 275 24 14.",
-      "keywords": "işitsel rehabilitasyon, işitme terapisi, işitme cihazı eğitimi, konuşma terapisi, işitme kaybı tedavisi, rehabilitasyon programı, odyoloji, işitme cihazı, Şelale İşitme Merkezi"
+      "keywords": "işitsel rehabilitasyon, işitme terapisi, işitme cihazı eğitimi, konuşma terapisi, işitme kaybı tedavisi, rehabilitasyon programı, odyoloji, işitme cihazı, Selale İşitme Cihazları"
     },
     "menu": {
       "title": "Menü",
       "open": "Menüyü aç",
       "close": "Menüyü kapat",
-      "logoAlt": "Şelale İşitme Merkezi Logosu"
+      "logoAlt": "Selale İşitme Cihazları Logosu"
     },
-    "title": "Sarıyer'de İşitsel Rehabilitasyon",
+    "title": "İşitsel Rehabilitasyon",
     "paragraph1": "İşitme sorunlarının çözümü yalnızca bir işitme cihazı uygulamakla sınırlı değildir. Gerçek başarı, bu sürecin doğru rehabilitasyon yöntemleri ile desteklenmesiyle elde edilir. İşitme rehabilitasyonu, yalnızca duymayı değil; anlamayı ve etkili iletişim kurma becerilerini de yeniden kazandırmayı hedefler.",
     "paragraph2": "İşitsel rehabilitasyon sürecinde, işitme kaybı yaşayan birey sürecin merkezindedir. Hedeflerin belirlenmesi ve en uygun çözümlerin seçilmesi aşamalarında hastanın aktif katılımı büyük önem taşır. Değerlendirme tamamlandıktan sonra kişiye özel bir işitme kaybı yönetim planı oluşturulur. Bu plan sayesinde hasta, işitmesini koruma ve geliştirme sürecinde aktif bir rol üstlenir.",
     "paragraph3": "Rehabilitasyon, yalnızca işitmeyi iyileştirmekle kalmaz; bireyin yaşam kalitesi algısını da güçlendirir. Cihazın düzenli takibi, bakımı ve rehabilitasyon süreci, cihazın temin edildiği işitme merkezi tarafından titizlikle yürütülür.",
@@ -541,14 +553,14 @@
   },
   "urunKatalogu": {
     "seo": {
-      "title": "İşitme Cihazı Fiyatları ve Modelleri 2024 | Şelale İşitme Sarıyer",
+      "title": "İşitme Cihazı Fiyatları ve Modelleri 2024 | Selale İşitme Cihazları Sarıyer",
       "description": "En yeni teknoloji işitme cihazı fiyatları ve modelleri. Görünmez kanal içi, kulak arkası ve şarj edilebilir cihazlar. Sarıyer işitme merkezi kataloğu.",
       "keywords": "işitme cihazı, isitme cihazi, işitme cihazı fiyatları, isitme cihazi fiyatlari, kulaklık fiyatları, görünmez işitme cihazı, gorunmez isitme cihazi, kanal içi işitme cihazı, kulak arkası işitme cihazı, sarıyer işitme, istanbul işitme cihazı, phonak, signia, widex, kulak cihazi, duyma cihazi, isitme testi, bluetooth işitme cihazı, şarj edilebilir işitme cihazı"
     },
     "structuredData": {
       "name": "İşitme Cihazı Modelleri ve Fiyatları",
-      "description": "Sarıyer Şelale İşitme Merkezi'nde en yeni teknoloji RIC, BTE, CIC ve görünmez işitme cihazları. Bluetooth'lu ve şarj edilebilir modeller.",
-      "providerName": "Şelale İşitme Merkezi",
+      "description": "Sarıyer'deki Selale İşitme Cihazları'nda en yeni teknoloji RIC, BTE, CIC ve görünmez işitme cihazları. Bluetooth'lu ve şarj edilebilir modeller.",
+      "providerName": "Selale İşitme Cihazları",
       "items": [
         "Kulak Arkası (BTE) İşitme Cihazları",
         "Kanal İçi (CIC/IIC) Görünmez Cihazlar",
@@ -557,7 +569,7 @@
       ]
     },
     "header": {
-      "title": "Sarıyer İşitme Cihazı Modelleri",
+      "title": "İşitme Cihazı Modelleri",
       "subtitle": "En yeni işitme cihazlarını keşfedin"
     },
     "categories": {
@@ -927,7 +939,7 @@
     "close": "Kapat"
   },
   "earMouldPage": {
-    "eyebrow": "Şelale İşitme · Sarıyer",
+    "eyebrow": "Selale İşitme Cihazları · Sarıyer",
     "title": "Kulağınıza Özel Kalıp",
     "intro": "Birçok işitme cihazı, hazır ve numaralı silikon başlıklarla takılır: birkaç boy arasından kulağa en yakın olan seçilir. Biz ise kulağınızdan ölçü alıyor, cihazınızı yalnızca sizin kulak kanalınızın şekline göre hazırlanan bir kalıpla uyguluyoruz. Satıştan sonra da kalıbınızın ve cihazınızın bakımını, adaptasyon sürecinizi birlikte takip ediyoruz.",
     "whatTitle": "Kulak kalıbı nedir?",
@@ -976,30 +988,15 @@
       "Ses çıkışı tıkanırsa kendiniz kurcalamayın; merkezimizde temizleyelim.",
       "Kulak şekli zamanla değişebilir. Kalıp gevşerse ya da rahatsız ederse kontrol için gelin; gerekirse yenisini hazırlarız."
     ],
-    "faqTitle": "Sık sorulan sorular",
-    "faq": [
-      {
-        "q": "Kulaktan ölçü alınırken ne hissederim?",
-        "a": "Kulak kanalınıza yumuşak bir malzeme yerleştirilir ve birkaç dakika beklenir. Bu sırada kulakta hafif bir dolgunluk hissedilebilir; işlem kısa sürer."
-      },
-      {
-        "q": "Neden hazır başlık yerine kalıp kullanıyorsunuz?",
-        "a": "Her kulak kanalı farklıdır. Kulağınızdan ölçü alınarak üretilen kalıp, cihazın kulağınızda daha sabit ve size uygun şekilde oturması için hazırlanır."
-      },
-      {
-        "q": "Kalıbım ne zaman yenilenmeli?",
-        "a": "Kalıp gevşediğinde, kulakta rahatsızlık verdiğinde ya da ıslık sesi artmaya başladığında kontrol için gelin. Düzenli bakım ziyaretlerinde kalıbınızı biz de kontrol ediyoruz."
-      }
-    ],
     "ctaTitle": "Kulağınıza uygun çözümü birlikte belirleyelim",
     "ctaText": "İşitme testi ve kalıp için randevu alabilir ya da bizi arayabilirsiniz.",
     "ctaButton": "Randevu alın",
     "ctaPhone": "0532 275 24 14"
   },
   "hearingTestPage": {
-    "eyebrow": "Şelale İşitme · Sarıyer",
-    "title": "Merkezimizde İşitme Testi",
-    "intro": "İşitme testi, hangi seslerde ve ne düzeyde zorlandığınızı gösterir. Sonuca göre işitme cihazı gerekip gerekmediğini, gerekiyorsa size hangi tipin uygun olduğunu birlikte değerlendiriyoruz. Testi Sarıyer'deki merkezimizde, sessiz bir test odasında yapıyoruz.",
+    "eyebrow": "Selale İşitme Cihazları · Sarıyer",
+    "title": "Kliniğimizde İşitme Testi",
+    "intro": "İşitme testi, hangi seslerde ve ne düzeyde zorlandığınızı gösterir. Sonuca göre işitme cihazı gerekip gerekmediğini, gerekiyorsa size hangi tipin uygun olduğunu birlikte değerlendiriyoruz. Testi Sarıyer'deki kliniğimizde, sessiz bir test odasında yapıyoruz.",
     "signsTitle": "Ne zaman işitme testi yaptırmalı?",
     "signs": [
       "Televizyonun ya da telefonun sesini eskisinden daha çok açıyorsanız",
@@ -1041,30 +1038,25 @@
     ],
     "priceNote": "Ayrıntılı testler ücretlidir. Ücret ve ayrıntılar için bizi arayabilirsiniz.",
     "onlineTitle": "Önce evden bir fikir edinmek ister misiniz?",
-    "onlineText": "Sitemizdeki ücretsiz online testle birkaç dakikada ön bir fikir edinebilirsiniz. Online test, merkezde yapılan testin yerini tutmaz.",
+    "onlineText": "Sitemizdeki ücretsiz online testle birkaç dakikada ön bir fikir edinebilirsiniz. Online test, klinikte yapılan testin yerini tutmaz.",
     "onlineButton": "Online teste başla",
-    "faqTitle": "Sık sorulan sorular",
-    "faq": [
-      {
-        "q": "İşitme testi acıtır mı?",
-        "a": "Hayır. Kulaklıkla sesler dinler ve duyduğunuzda işaret verirsiniz; kulağınıza herhangi bir müdahale yapılmaz."
-      },
-      {
-        "q": "Sonucu ne zaman öğrenirim?",
-        "a": "Test bittikten sonra sonuçları odyogram üzerinde sizinle birlikte değerlendiriyoruz."
-      },
-      {
-        "q": "Online test yeterli mi?",
-        "a": "Online test ön bir fikir verir; kesin değerlendirme için merkezimizde sessiz bir odada yapılan test gerekir."
-      },
-      {
-        "q": "İşitme testi ücretli mi?",
-        "a": "Ayrıntılı testler ücretlidir. Ücret ve ayrıntılar için bizi arayabilirsiniz."
-      }
-    ],
     "ctaTitle": "İşitme testi için randevu alın",
     "ctaText": "Size uygun bir gün ve saat için online randevu oluşturabilir ya da bizi arayabilirsiniz.",
     "ctaButton": "Randevu alın",
     "ctaPhone": "0532 275 24 14"
+  },
+  "footer": {
+    "pages": "Sayfalar",
+    "contact": "İletişim",
+    "hours": "Çalışma Saatleri",
+    "privacy": "KVKK Bilgilendirmesi",
+    "patientNotice": "Hasta Aydınlatma Metni",
+    "rights": "Tüm hakları saklıdır."
+  },
+  "kvkk": {
+    "title": "Kişisel Verilerinizin Korunması",
+    "text": "Verileriniz, KVKK kapsamında yalnızca sağlık hizmetleri, faturalandırma ve yasal yükümlülükler için işlenmektedir.",
+    "details": "Detaylı bilgi",
+    "accept": "Anladım"
   }
 }

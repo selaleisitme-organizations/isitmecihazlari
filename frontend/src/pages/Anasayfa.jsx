@@ -1,18 +1,31 @@
 import { useState, useEffect } from 'react';
-import {
-  Heart, Users, Award, Phone, MapPin, Clock,
-  ChevronRight, ChevronLeft, Star, Volume2, TrendingUp, Menu, X
-} from 'lucide-react';
+import { AudioLines, Award, Baby, BatteryCharging, BellRing, Bluetooth, Bone, Brain, Check, ChevronLeft, ChevronRight, Clock, Ear, EyeOff, Headphones, Heart, HeartHandshake, Hourglass, Mail, MapPin, MessageCircle, Orbit, Phone, ShieldCheck, Smile, Stethoscope, TrendingUp, Users, Volume2, Wrench } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import SEO from '../components/SEO';
-import { SantaHat, HeaderLights, useChristmasSeason } from '../components/ChristmasTheme';
+import { Link } from 'react-router-dom';
+import { HeaderLights, useChristmasSeason } from '../components/ChristmasTheme';
+import CompanyName from '../components/CompanyName';
+import FaqAccordion from '../components/FaqAccordion';
+import WhatsAppIcon from '../components/WhatsAppIcon';
+import { ADDRESS, EMAILS, MAPS_URL, PHONE_DISPLAY, PHONE_LINK, whatsappLink } from '../contact';
 import { BUSINESS, seoFor } from '../seo/pages';
+
+// Device types people recognise, with texts from nedenBiz in locales/*.json. No brand or model names.
+const DEVICE_TYPES = [
+  { key: 'inEar', image: '/images/products/CicDouble.webp', icon: EyeOff },
+  { key: 'behindEar', image: '/images/products/btecihaz6.jpeg', icon: Ear },
+  { key: 'rechargeable', image: '/images/products/RLi8.webp', icon: BatteryCharging },
+  { key: 'bluetooth', image: '/images/products/SR_Li_8.webp', icon: Bluetooth },
+];
+
+const ICON_TILE = 'flex flex-none items-center justify-center rounded-xl bg-mist text-brand transition-colors duration-300 group-hover:bg-brand group-hover:text-white';
+const SERVICE_ICONS = [AudioLines, MessageCircle, Stethoscope, Wrench];
+const PROBLEM_ICONS = [BellRing, Hourglass, Volume2, Orbit, Bone, Baby];
+const BENEFIT_ICONS = [Brain, HeartHandshake, Smile];
 
 export default function Anasayfa() {
   const { t } = useTranslation();
   const christmasSeason = useChristmasSeason();
-  const [hoveredCard, setHoveredCard] = useState(null);
-  const [sidebarOpen, setSidebarOpen] = useState(false);
   const [currentTestImage, setCurrentTestImage] = useState(0);
   const [currentHeaderImage, setCurrentHeaderImage] = useState(0);
   const [currentCarouselIndex, setCurrentCarouselIndex] = useState(0);
@@ -32,6 +45,7 @@ export default function Anasayfa() {
 
   const headerImages = [
     '/images/anasayfaBigPic.webp',
+    '/images/hastaTest.webp',
     '/images/waterfall.webp'
   ];
   
@@ -77,26 +91,6 @@ export default function Anasayfa() {
     setCurrentTestImage(prevIndex => (prevIndex - 1 + testImages.length) % testImages.length);
   };
 
-  const navLinks = [
-    { to: "/", label: t("navigation.home"), active: true },
-    { to: "/randevu", label: t("navigation.appointment"), active: false },
-    { to: "/terapi-programi", label: t("navigation.rehabilitation"), active: false },
-    { to: "/urun-katalogu", label: t("navigation.productCatalog"), active: false },
-    { to: "/kulak-kalibi", label: t("navigation.earMould"), active: false },
-    { to: "/odeme-planlari", label: t("navigation.sgk"), active: false },
-    { to: "/audio-servis", label: t("navigation.phoneApp"), active: false },
-    { to: "/hakkimizda", label: t("navigation.about"), active: false },
-    { to: "/isitme-testi", label: t("navigation.hearingTest"), active: false },
-    { to: "/online-test", label: t("navigation.freeHearingTest"), active: false },
-  ];
-
-  const scrollToTest = () => {
-    const section = document.getElementById("ucretsiz-test");
-    if (section) {
-      section.scrollIntoView({ behavior: "smooth" });
-    }
-  };
-
   // The clinic record lives in seo/pages.js, shared with the build-time HTML of every page.
 
 const diseasesData = t("anasayfa.diseases.items", { returnObjects: true });
@@ -134,155 +128,84 @@ const structuredData = {
   ]
 };
 
-
   const servicesData = t("anasayfa.about.services", { returnObjects: true });
   const services = Array.isArray(servicesData) ? servicesData : [];
 
   const benefitsData = t("anasayfa.hearingDevices.benefits", { returnObjects: true });
   const benefits = Array.isArray(benefitsData) ? benefitsData : [];
 
+  const sgkStepsData = t("sgkPage.steps", { returnObjects: true });
+  const sgkSteps = Array.isArray(sgkStepsData) ? sgkStepsData : [];
+
   return (
     <>
   <SEO {...seoFor("/")} structuredData={structuredData} />
       <div className="min-h-screen bg-white relative">
-        {/* Navigation Button */}
-        <button
-          onClick={() => setSidebarOpen(true)}
-          aria-label={t("navigation.menu")}
-          className={`fixed top-6 left-6 z-50 bg-blue-900 hover:bg-blue-800 text-white p-3 rounded-lg shadow-lg focus:outline-none transition-opacity duration-300 ${
-            sidebarOpen ? 'opacity-0 pointer-events-none' : 'opacity-100'
-          }`}
-        >
-          <Menu className="w-6 h-6" />
-        </button>
-
-        {/* Sidebar Navigation */}
-        <aside
-          className={`fixed top-0 left-0 h-full w-64 max-w-[70vw] z-40 transform transition-transform duration-300 ease-in-out ${
-            sidebarOpen ? "translate-x-0" : "-translate-x-full"
-          }`}
-          style={{
-            background: "rgba(255,255,255,0.85)",
-            backdropFilter: "blur(8px)",
-            WebkitBackdropFilter: "blur(8px)",
-            boxShadow: "0 10px 30px rgba(2,6,23,0.12)",
-            borderRight: "1px solid rgba(0,0,0,0.06)",
-          }}
-        >
-          <div className="flex items-center justify-between p-5 border-b border-gray-200">
-            <h3 className="text-lg font-bold text-blue-900">{t("navigation.menu")}</h3>
-            <button
-              onClick={() => setSidebarOpen(false)}
-              aria-label="Menüyü kapat"
-              className="p-1 text-gray-600 hover:text-gray-900 focus:outline-none"
-            >
-              <X className="w-5 h-5" />
-            </button>
-          </div>
-
-          {/* Sidebar Logo */}
-          <div className="flex justify-center py-6">
-            <img
-              src="/images/selaleLogo-optimized.webp"
-              alt="Şelale İşitme Merkezi Logosu"
-              className="w-32 h-auto rounded-lg shadow-sm"
-            />
-          </div>
-
-          {/* Navigation Links */}
-          <nav className="p-5 space-y-3">
-            {navLinks.map((link) => (
-              <a 
-                key={link.to} 
-                href={link.to} 
-                onClick={() => setSidebarOpen(false)} 
-                className={`block font-medium ${link.active ? 'text-blue-900 font-semibold' : 'text-gray-800 hover:text-blue-900'}`}
-              >
-                {link.label}
-              </a>
-            ))}
-          </nav>
-
-          <div style={{ marginTop: "auto" }} className="p-5 border-t border-gray-200">
-            <div className="flex items-center gap-3 mb-2">
-              <Phone className="w-5 h-5 text-blue-900" />
-              <span className="text-gray-800 font-medium">{t("navigation.phone")}</span>
-            </div>
-            <div className="flex items-center gap-3">
-              <MapPin className="w-5 h-5 text-blue-900" />
-              <span className="text-gray-800 font-medium">{t("navigation.address")}</span>
-            </div>
-          </div>
-        </aside>
-
-        {/* Top-right Logo */}
-        <div className="fixed top-4 right-6 z-40">
-          <SantaHat />
-          <img loading="lazy" decoding="async"
-            src="/images/selaleLogo.jpeg"
-            alt="Şelale İşitme Merkezi Logosu"
-            className="w-20 h-auto rounded-lg shadow-md border border-gray-200"
-          />
-        </div>
-
         <div className="relative">
-          {/* Animated Background Elements */}
+          {/* Background Elements */}
           <div className="fixed inset-0 -z-10 overflow-hidden">
-            <div className="absolute top-0 right-0 w-96 h-96 bg-blue-100 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-pulse"></div>
-            <div className="absolute bottom-0 left-0 w-96 h-96 bg-purple-100 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-pulse" style={{animationDelay: '2s'}}></div>
+            <div className="absolute top-0 right-0 w-96 h-96 bg-blue-100 rounded-full mix-blend-multiply filter blur-3xl opacity-20"></div>
+            <div className="absolute bottom-0 left-0 w-96 h-96 bg-purple-100 rounded-full mix-blend-multiply filter blur-3xl opacity-20"></div>
           </div>
 
           {/* HEADER */}
-          <header className="relative pt-20 pb-32 overflow-hidden">
-            {/* Image Slideshow */}
-            {headerImages.map((image, index) => (
-              <div
-                key={index}
-                className={`absolute inset-0 transition-opacity duration-1000 ease-in-out ${
-                  currentHeaderImage === index ? 'opacity-100' : 'opacity-0'
-                }`}
-                style={{
-                  backgroundImage: `url(${image})`,
-                  backgroundSize: 'cover',
-                  backgroundPosition: 'center',
-                  backgroundRepeat: 'no-repeat'
-                }}
-              />
-            ))}
-
-            <div className="max-w-6xl mx-auto px-4 sm:px-6 relative z-10">
-              <div className="text-center space-y-8">
-                <h1 className="text-6xl sm:text-7xl font-bold text-white leading-tight drop-shadow-2xl" style={{
-                  textShadow: '2px 2px 8px rgba(0,0,0,0.8), 0 0 20px rgba(0,0,0,0.5)'
-                }}>
-                  {t("anasayfa.title")}
+          <header className="relative overflow-hidden bg-linear-to-b from-mist to-white">
+            <div className="relative mx-auto grid max-w-7xl items-center gap-10 px-4 py-8 sm:px-6 lg:grid-cols-[1.45fr_1fr] lg:gap-8 lg:py-14 xl:grid-cols-[745px_1fr]">
+              <div className="text-center lg:text-start">
+                <h1 className="text-[6.6vw] font-extrabold leading-snug text-brand sm:text-[1.75rem] lg:text-[1.5rem] xl:text-[2rem]">
+                  <CompanyName legal withLocation pillClassName="border-blue-200 bg-white text-brand-2" />
                 </h1>
-
-                <p className="text-xl sm:text-2xl text-white max-w-2xl mx-auto leading-relaxed font-semibold drop-shadow-lg" style={{
-                  textShadow: '1px 1px 4px rgba(0,0,0,0.8)'
-                }}>
-                  {t("anasayfa.heroSubtitle")}
+                <p className="mt-4 text-xl font-semibold text-gray-800 sm:text-2xl">{t("anasayfa.title")}</p>
+                <p className="mt-3 text-lg leading-relaxed text-gray-600 sm:text-xl">
+                  <strong className="text-brand">{t("anasayfa.heroQuestion")}</strong> {t("anasayfa.heroSubtitle")}
                 </p>
 
-                <p className="text-xl sm:text-2xl text-white max-w-2xl mx-auto leading-relaxed font-semibold drop-shadow-lg" style={{
-                  textShadow: '1px 1px 4px rgba(0,0,0,0.8)'
-                }}>
-                  <strong>{t("anasayfa.heroQuestion")}</strong> 
-                </p>
+                <ul className="mt-5 flex flex-wrap justify-center gap-x-6 gap-y-2 lg:justify-start">
+                  {[["experience", Award], ["sgk", ShieldCheck]].map(([badge, Icon]) => (
+                    <li key={badge} className="flex items-center gap-2 text-lg font-semibold text-brand">
+                      <Icon className="h-6 w-6 text-accent" aria-hidden="true" />
+                      {t(`anasayfa.badges.${badge}`)}
+                    </li>
+                  ))}
+                </ul>
 
-                <div className="flex flex-col sm:flex-row gap-4 justify-center pt-4">
-                  <a href="/randevu" className={`${christmasSeason ? 'xmas-snowcap ' : ''}group bg-gradient-to-r from-blue-900 to-blue-800 hover:from-blue-800 hover:to-blue-900 text-white font-bold py-4 px-8 rounded-lg transition transform hover:scale-105 flex items-center justify-center gap-2 shadow-xl`}>
+                <div className="mt-8 flex flex-col justify-center gap-4 sm:flex-row lg:justify-start">
+                  <Link to="/randevu" className={`${christmasSeason ? 'xmas-snowcap ' : ''}group bg-accent text-white font-bold py-4 px-8 rounded-lg transition-colors hover:bg-accent-2 flex items-center justify-center gap-2 shadow-md`}>
                     {t("anasayfa.bottomCta.button")}
-                    <ChevronRight className="w-5 h-5 group-hover:translate-x-1 transition" />
-                  </a>
-                 
-                  <button
-                    onClick={scrollToTest}
-                    className="border-2 border-white bg-white bg-opacity-90 text-blue-900 hover:bg-opacity-100 font-bold py-4 px-8 rounded-lg transition shadow-xl"
-                  >
+                    <ChevronRight className="w-5 h-5 group-hover:translate-x-1 transition rtl:rotate-180" aria-hidden="true" />
+                  </Link>
+                  <Link to="/online-test" className="group flex items-center justify-center gap-2 rounded-lg border-2 border-brand bg-white px-8 py-4 font-bold text-brand transition-colors hover:bg-brand hover:text-white">
+                    <Headphones className="h-5 w-5 " aria-hidden="true" />
                     {t("anasayfa.freeTestButton")}
-                  </button>
+                  </Link>
                 </div>
+
+                <a href={PHONE_LINK} className="group mt-6 inline-flex items-center gap-3 rounded-lg text-blue-900">
+                  <span className="flex h-12 w-12 items-center justify-center rounded-full bg-brand text-white">
+                    <Phone className="h-5 w-5" aria-hidden="true" />
+                  </span>
+                  <span className="text-start">
+                    <span className="block text-sm text-gray-600">{t("navigation.callUs")}</span>
+                    <span dir="ltr" className="block text-xl font-bold group-hover:underline">{PHONE_DISPLAY}</span>
+                  </span>
+                </a>
+              </div>
+
+              {/* Image Slideshow */}
+              <div className="relative mx-auto w-full max-w-[520px] pb-4 pe-4">
+                <span aria-hidden="true" className="absolute bottom-0 end-0 h-[calc(100%-1rem)] w-[calc(100%-1rem)] rounded-2xl bg-brand" />
+              <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl bg-brand shadow-lg lg:aspect-[1/1]">
+                {headerImages.map((image, index) => (
+                  <img
+                    key={image}
+                    src={image}
+                    alt=""
+                    className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-1000 ease-in-out ${
+                      currentHeaderImage === index ? 'opacity-100' : 'opacity-0'
+                    } ${index === 0 ? 'brightness-150 object-[57%_50%]' : ''}`}
+                  />
+                ))}
+              </div>
               </div>
             </div>
           </header>
@@ -291,30 +214,29 @@ const structuredData = {
           <HeaderLights />
 
           {/* Stats Section */}
-          <section className="relative py-16">
-            <div className="max-w-6xl mx-auto px-4">
-              <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
-                {[
-                  { icon: Users, label: t("anasayfa.stats.satisfiedPatients"), value: t("anasayfa.stats.patientsValue") },
-                  { icon: Award, label: t("anasayfa.stats.successRate"), value: t("anasayfa.stats.successValue") },
-                  { icon: TrendingUp, label: t("anasayfa.stats.yearsExperience"), value: t("anasayfa.stats.experienceValue") },
-                  { icon: Heart, label: t("anasayfa.stats.healthProfessional"), value: t("anasayfa.stats.healthProfessionalName") }
-                ].map((stat, i) => (
-                  <div key={i} className="group relative">
-                    <div className="absolute inset-0 bg-linear-to-r from-blue-900 to-purple-900 rounded-lg blur opacity-25 group-hover:opacity-75 transition duration-1000"></div>
-                    <div className="relative bg-white p-8 rounded-lg backdrop-blur-sm">
-                      <stat.icon className="w-8 h-8 text-blue-900 mb-3" />
-                      <p className="text-3xl font-bold text-gray-900">{stat.value}</p>
-                      <p className="text-sm text-gray-600 mt-1">{stat.label}</p>
-                    </div>
-                  </div>
-                ))}
-              </div>
+          <section className="bg-brand py-10 text-white">
+            <div className="mx-auto grid max-w-6xl grid-cols-2 gap-8 px-4 md:grid-cols-4">
+              {[
+                { icon: Users, label: t("anasayfa.stats.satisfiedPatients"), value: t("anasayfa.stats.patientsValue") },
+                { icon: Award, label: t("anasayfa.stats.successRate"), value: t("anasayfa.stats.successValue") },
+                { icon: TrendingUp, label: t("anasayfa.stats.yearsExperience"), value: t("anasayfa.stats.experienceValue") },
+                { icon: Heart, label: t("anasayfa.stats.healthProfessional"), value: t("anasayfa.stats.healthProfessionalName") }
+              ].map((stat, i) => (
+                <div key={i} className="group flex flex-col items-center gap-3 text-center md:flex-row md:text-start">
+                  <span className="flex h-14 w-14 flex-none items-center justify-center rounded-xl bg-white/10 text-gold">
+                    <stat.icon className="h-7 w-7" aria-hidden="true" />
+                  </span>
+                  <span>
+                    <span className="block text-2xl font-extrabold leading-tight">{stat.value}</span>
+                    <span className="block text-white/75">{stat.label}</span>
+                  </span>
+                </div>
+              ))}
             </div>
           </section>
 
           {/* About Section */}
-          <section className="py-24 bg-linear-to-br from-blue-50 to-purple-50">
+          <section className="overflow-hidden py-16 bg-cream">
             <div className="max-w-6xl mx-auto px-4">
               <div className="grid md:grid-cols-2 gap-16 items-center">
                 <div>
@@ -329,14 +251,19 @@ const structuredData = {
                   <p className="text-lg font-semibold text-gray-900 mb-4">
                     {t("anasayfa.about.servicesIntro")}
                   </p>
-                  <div className="space-y-3">
-                    {services.map((item, i) => (
-                      <div key={i} className="flex items-center gap-3">
-                        <div className="w-2 h-2 bg-linear-to-r from-blue-900 to-purple-900 rounded-full"></div>
-                        <span className="text-gray-700">{item}</span>
-                      </div>
-                    ))}
-                  </div>
+                  <ul className="grid gap-3 sm:grid-cols-2">
+                    {services.map((item, i) => {
+                      const Icon = SERVICE_ICONS[i] ?? Check;
+                      return (
+                        <li key={item} className="group flex items-center gap-3 rounded-xl border border-gray-200 bg-white p-3 font-semibold text-brand shadow-sm">
+                          <span className={`${ICON_TILE} h-10 w-10`}>
+                            <Icon className="h-5 w-5" aria-hidden="true" />
+                          </span>
+                          {item}
+                        </li>
+                      );
+                    })}
+                  </ul>
 
                   <p className="text-lg text-gray-700 mt-6 leading-relaxed">
                     {t("anasayfa.about.closing")}
@@ -344,19 +271,95 @@ const structuredData = {
                 </div>
 
                 {/* image */}
-                <div className="relative h-96 rounded-2xl shadow-2xl overflow-hidden">
+                <div className="relative">
+                <span aria-hidden="true" className="absolute -bottom-4 -end-4 h-full w-full rounded-2xl bg-brand" />
+                <div className="relative h-96 rounded-2xl shadow-lg overflow-hidden">
                   <img loading="lazy" decoding="async"
                     src="/images/NedenSelale.webp"
                     alt={t("anasayfa.about.imageAlt")}
-                    className="object-cover w-full h-full transition-transform duration-500 hover:scale-105"
+                    className="object-cover w-full h-full "
                   />
+                </div>
                 </div>
               </div>
             </div>
           </section>
 
+          {/* Device types */}
+          <section className="py-16 bg-white">
+            <div className="max-w-6xl mx-auto px-4">
+              <div className="text-center mb-12">
+                <h2 className="text-4xl font-bold text-blue-900">{t("nedenBiz.technologyTitle")}</h2>
+              </div>
+              <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+                {DEVICE_TYPES.map(({ key, image, icon: Icon }) => (
+                  <Link
+                    key={key}
+                    to="/urun-katalogu"
+                    className="group relative flex flex-col overflow-hidden rounded-2xl border border-gray-200 bg-mist transition duration-300 hover:border-blue-300 hover:shadow-lg"
+                  >
+                    <img
+                      loading="lazy"
+                      decoding="async"
+                      src={image}
+                      alt=""
+                      className="h-48 w-full object-contain p-4 mix-blend-multiply transition duration-500 group-hover:scale-105"
+                    />
+                    <span className="relative -mb-6 ms-6 flex h-12 w-12 items-center justify-center rounded-xl bg-brand text-white">
+                      <Icon className="h-6 w-6" aria-hidden="true" />
+                    </span>
+                    <span className="block flex-1 bg-white p-6 pt-10">
+                      <span className="mb-2 block text-xl font-bold text-blue-900">{t(`nedenBiz.${key}Title`)}</span>
+                      <span className="block leading-relaxed text-gray-600">{t(`nedenBiz.${key}Description`)}</span>
+                    </span>
+                  </Link>
+                ))}
+              </div>
+              <div className="mt-10 text-center">
+                <Link to="/urun-katalogu" className="group inline-flex items-center gap-2 rounded-lg bg-brand px-8 py-3 font-bold text-white transition-colors hover:bg-brand-2">
+                  {t("anasayfa.deviceTypes.button")}
+                  <ChevronRight className="h-5 w-5 transition group-hover:translate-x-1 rtl:rotate-180" aria-hidden="true" />
+                </Link>
+              </div>
+            </div>
+          </section>
+
+          {/* SGK process in five steps; the same texts as /odeme-planlari */}
+          <section className="bg-mist py-16">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6">
+              <div className="text-center mb-14">
+                <p className="mb-3 inline-flex items-center gap-2 rounded-full bg-brand px-4 py-1.5 font-semibold text-white">
+                  <Check className="h-4 w-4" aria-hidden="true" />
+                  {t("anasayfa.sgk.eyebrow")}
+                </p>
+                <h2 className="text-4xl font-bold text-brand">{t("sgkPage.stepsTitle")}</h2>
+              </div>
+              <ol className="relative grid gap-8 lg:grid-cols-5 lg:gap-5">
+                {/* The line joining the numbers: down the side on phones, across the top on desktop */}
+                <span aria-hidden="true" className="absolute start-6 top-6 bottom-6 w-0.5 bg-blue-300 lg:inset-x-[10%] lg:bottom-auto lg:h-0.5 lg:w-auto" />
+                {sgkSteps.map((step, index) => (
+                  <li key={step.title} className="group relative flex gap-5 lg:flex-col lg:items-center lg:text-center">
+                    <span className="flex h-12 w-12 flex-none items-center justify-center rounded-full border-4 border-mist bg-brand text-lg font-bold text-white">
+                      {index + 1}
+                    </span>
+                    <div className="flex-1 rounded-2xl bg-white p-5 shadow-sm transition duration-300 group-hover:shadow-xl">
+                      <h3 className="mb-2 text-lg font-bold text-gray-900">{step.title}</h3>
+                      <p className="leading-relaxed text-gray-600">{step.text}</p>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+              <div className="mt-12 text-center">
+                <Link to="/odeme-planlari" className="group inline-flex items-center gap-2 rounded-lg bg-brand px-8 py-3 font-bold text-white transition-colors hover:bg-brand-2">
+                  {t("anasayfa.sgk.button")}
+                  <ChevronRight className="h-5 w-5 transition group-hover:translate-x-1 rtl:rotate-180" aria-hidden="true" />
+                </Link>
+              </div>
+            </div>
+          </section>
+
           {/* Diseases Section */}
-          <section className="py-24">
+          <section className="bg-white py-16">
             <div className="max-w-6xl mx-auto px-4">
               <div className="text-center mb-16">
                 <h2 className="text-4xl font-bold text-blue-900 mb-4">{t("anasayfa.diseases.sectionTitle")}</h2>
@@ -367,12 +370,12 @@ const structuredData = {
                 {diseases.map((disease, idx) => (
                   <div
                     key={idx}
-                    onMouseEnter={() => setHoveredCard(idx)}
-                    onMouseLeave={() => setHoveredCard(null)}
                     className="group relative"
                   >
-                    <div className="absolute inset-0 bg-linear-to-r from-blue-900 to-purple-900 rounded-2xl blur opacity-0 group-hover:opacity-30 transition duration-500"></div>
-                    <div className="relative bg-white p-8 rounded-2xl border border-gray-100 group-hover:border-blue-200 transition overflow-hidden">
+                    <div className="relative h-full rounded-2xl border border-gray-200 border-t-4 border-t-brand bg-white p-7 transition-shadow duration-300 group-hover:shadow-lg">
+                      <span className={`${ICON_TILE} mb-4 h-12 w-12`}>
+                        {(() => { const Icon = PROBLEM_ICONS[idx] ?? Ear; return <Icon className="h-6 w-6" aria-hidden="true" />; })()}
+                      </span>
                       <h3 className="text-2xl font-bold text-gray-900 mb-2">{disease.name}</h3>
                       {disease.shortDesc && (
                         <p className="text-sm text-blue-900 font-semibold mb-3">{disease.shortDesc}</p>
@@ -380,11 +383,11 @@ const structuredData = {
                       <p className="text-gray-600 mb-6">{disease.description}</p>
 
                       {disease.symptoms && Array.isArray(disease.symptoms) && (
-                        <div className={`space-y-2 overflow-hidden transition-all duration-300 ${hoveredCard === idx ? 'max-h-48' : 'max-h-0'}`}>
-                          <p className="font-semibold text-gray-900 text-sm">{t("anasayfa.diseases.symptomsTitle")}:</p>
+                        <div className="space-y-2 border-t border-gray-100 pt-4">
+                          <p className="font-semibold text-gray-900">{t("anasayfa.diseases.symptomsTitle")}:</p>
                           {disease.symptoms.map((symptom, i) => (
-                            <p key={i} className="text-sm text-gray-600 flex items-start gap-2">
-                              <span className="text-blue-900">✓</span>
+                            <p key={i} className="text-gray-600 flex items-start gap-2">
+                              <span className="font-bold text-brand-2">✓</span>
                               <span>{symptom}</span>
                             </p>
                           ))}
@@ -398,9 +401,9 @@ const structuredData = {
           </section>
 
           {/* Image Carousel Section */}
-          <section className="py-24 bg-gradient-to-br from-gray-50 to-blue-50 overflow-hidden">
+          <section className="py-10 bg-brand overflow-hidden">
             <div className="w-full">
-              <div className="relative h-[500px] flex items-center justify-center">
+              <div className="relative h-[min(460px,95vw)] flex items-center justify-center">
                 {carouselImages.map((image, index) => {
                   const offset = (index - currentCarouselIndex + carouselImages.length) % carouselImages.length;
                   const isCurrent = offset === 0;
@@ -442,18 +445,18 @@ const structuredData = {
                   return (
                     <div
                       key={index}
-                      className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/3 transition-all duration-700 ease-in-out"
+                      className="absolute left-1/2 top-1/2 transition-all duration-700 ease-in-out"
                       style={{
                         transform: `translate(calc(-50% + ${translateX}px), -50%) scale(${scale})`,
                         opacity: opacity,
                         zIndex: zIndex
                       }}
                     >
-                      <div className={`rounded-2xl overflow-hidden shadow-2xl ${isCurrent ? 'ring-4 ring-blue-500' : ''}`}>
+                      <div className={`rounded-2xl overflow-hidden shadow-2xl ${isCurrent ? 'ring-4 ring-white' : ''}`}>
                         <img loading="lazy" decoding="async"
                           src={image}
                           alt={`${t("anasayfa.carousel.imageAlt")} ${index + 1}`}
-                          className="w-[400px] h-[400px] object-cover"
+                          className="w-[min(400px,80vw)] h-[min(400px,80vw)] max-w-none object-cover"
                         />
                       </div>
                     </div>
@@ -462,7 +465,7 @@ const structuredData = {
               </div>
               
               {/* Carousel indicators */}
-              <div className="flex justify-center gap-2 mt-8">
+              <div className="flex justify-center gap-2 mt-2">
                 {carouselImages.map((_, index) => (
       <button
   key={index}
@@ -473,8 +476,8 @@ const structuredData = {
   <span
     className={`h-3 rounded-full transition-all duration-300 ${
       currentCarouselIndex === index
-        ? 'bg-blue-900 w-8'
-        : 'bg-gray-300 w-3 hover:bg-gray-400'
+        ? 'bg-white w-8'
+        : 'bg-white/40 w-3 hover:bg-white/70'
     }`}
   />
 </button>
@@ -484,25 +487,28 @@ const structuredData = {
           </section>
 
           {/* Importance of Hearing Devices Section */}
-          <section className="py-24 bg-linear-to-br from-blue-50 to-purple-50">
+          <section className="py-16 bg-cream">
             <div className="max-w-6xl mx-auto px-6 text-center">
               <h2 className="text-4xl font-bold text-blue-900 mb-6">
                 {t("anasayfa.hearingDevices.title")}
               </h2>
-              <p className="text-lg text-gray-700 max-w-3xl mx-auto mb-16">
+              <p className="text-lg text-gray-700 max-w-3xl mx-auto mb-10">
                 {t("anasayfa.hearingDevices.description")}
               </p>
 
               <div className="grid md:grid-cols-3 gap-10">
                 {benefits.map((benefit, i) => (
-                  <div key={i} className="bg-white p-8 rounded-2xl shadow-lg border border-gray-100 hover:shadow-2xl transition">
-                    <h3 className="text-2xl font-bold text-gray-900 mb-2">{benefit.title}</h3>
+                  <div key={i} className="group rounded-2xl border border-gray-200 bg-white p-8 transition-shadow duration-300 hover:shadow-lg">
+                    <span className={`${ICON_TILE} mx-auto mb-4 h-16 w-16`}>
+                      {(() => { const Icon = BENEFIT_ICONS[i] ?? Heart; return <Icon className="h-8 w-8" aria-hidden="true" />; })()}
+                    </span>
+                    <h3 className="text-2xl font-bold text-brand mb-2">{benefit.title}</h3>
                     <p className="text-gray-600">{benefit.description}</p>
                   </div>
                 ))}
               </div>
 
-              <div className="mt-16">
+              <div className="mt-10">
                 <p className="text-gray-700 text-lg max-w-3xl mx-auto">
                   <strong>{t("anasayfa.hearingDevices.closingTitle")} </strong> 
                   {t("anasayfa.hearingDevices.closingText")}
@@ -512,11 +518,11 @@ const structuredData = {
           </section>
 
           {/* Test Section */}
-          <section id="ucretsiz-test" className="py-24 bg-gray-100">
+          <section id="ucretsiz-test" className="py-16 bg-white">
             <div className="max-w-6xl mx-auto px-6">
               <div className="grid md:grid-cols-2 gap-12 items-center">
                 {/* Image Carousel */}
-                <div className="order-2 md:order-1 relative h-[500px] rounded-lg shadow-xl overflow-hidden">
+                <div className="order-2 md:order-1 relative h-[440px] rounded-2xl shadow-lg overflow-hidden">
                   {testImages.map((image, index) => (
                     <img loading="lazy" decoding="async"
                       key={index}
@@ -566,90 +572,126 @@ const structuredData = {
                     {t("anasayfa.hearingTest.description")}
                   </p>
 
-                  <div className="flex flex-col sm:flex-row gap-4">
-                    <a
-                      href="/randevu"
-                      className="bg-blue-900 hover:bg-blue-800 text-white font-bold py-4 px-10 rounded-lg transition transform hover:scale-105 inline-flex items-center justify-center gap-2 text-lg shadow-md"
+                  <div className="flex flex-col sm:flex-row md:flex-col lg:flex-row gap-4">
+                    <Link
+                      to="/randevu"
+                      className="bg-accent hover:bg-accent-2 text-white font-bold py-4 px-6 rounded-lg transition-colors inline-flex items-center justify-center gap-2 text-lg shadow-md"
                     >
                       {t("anasayfa.hearingTest.appointmentButton")}
-                      <ChevronRight className="w-6 h-6" />
-                    </a>
-                    <a
-                      href="/online-test"
-                      className="bg-white hover:bg-blue-200 text-blue-900 font-bold py-4 px-10 rounded-lg transition transform hover:scale-105 inline-flex items-center justify-center gap-2 text-lg shadow-md"
+                      <ChevronRight className="w-6 h-6 rtl:rotate-180" />
+                    </Link>
+                    <Link
+                      to="/online-test"
+                      className="group bg-white border-2 border-blue-900 hover:bg-blue-900 text-blue-900 hover:text-white font-bold py-4 px-6 rounded-lg transition-colors inline-flex items-center justify-center gap-2 text-lg shadow-md hover:shadow-2xl"
                     >
                       {t("anasayfa.hearingTest.startButton")}
-                      <ChevronRight className="w-6 h-6" />
-                    </a>
+                      <ChevronRight className="w-6 h-6 transition group-hover:translate-x-1 rtl:rotate-180" />
+                    </Link>
                   </div>
                 </div>
+              </div>
+            </div>
+          </section>
+
+          {/* Google reviews: a link to the live listing, no quoted reviews (patients' names and health details) */}
+          <section className="bg-mist py-14">
+            <div className="max-w-4xl mx-auto px-4">
+              <div className="rounded-2xl border border-gray-200 bg-white p-8 text-center sm:p-10">
+                <span className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-full bg-mist text-brand">
+                  <MessageCircle className="h-8 w-8" aria-hidden="true" />
+                </span>
+                <h2 className="mb-4 text-4xl font-bold text-blue-900">{t("nedenBiz.reviewsTitle")}</h2>
+                <p className="mx-auto mb-8 max-w-2xl text-lg text-gray-700">{t("anasayfa.reviews.text")}</p>
+                <a
+                  href={MAPS_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group inline-flex items-center gap-2 rounded-lg bg-brand px-8 py-4 text-lg font-bold text-white transition-colors hover:bg-brand-2"
+                >
+                  {t("anasayfa.reviews.button")}
+                  <ChevronRight className="h-5 w-5 transition group-hover:translate-x-1 rtl:rotate-180" aria-hidden="true" />
+                </a>
               </div>
             </div>
           </section>
 
           {/* FAQs Section */}
-          <section className="py-24 bg-gradient-to-br from-gray-50 to-blue-50">
-            <div className="max-w-4xl mx-auto px-4 sm:px-6">
-              <div className="text-center mb-12">
-                <h2 className="text-4xl font-bold text-blue-900 mb-4">{t("anasayfa.faqs.title")}</h2>
-                <p className="text-lg text-gray-600">{t("anasayfa.faqs.subtitle")}</p>
-              </div>
-
-              <div className="space-y-4">
-                {faqs.map((faq, i) => (
-                  <details key={i} className="group bg-white rounded-xl border border-gray-200 shadow-sm">
-                    <summary className="flex cursor-pointer list-none items-center justify-between gap-4 p-6 text-lg font-semibold text-blue-900 marker:content-none">
-                      <span>{faq.question}</span>
-                      <span className="text-2xl text-blue-700 transition-transform group-open:rotate-45" aria-hidden="true">+</span>
-                    </summary>
-                    <p className="px-6 pb-6 leading-relaxed text-gray-700">{faq.answer}</p>
-                  </details>
-                ))}
-              </div>
-            </div>
-          </section>
+          <FaqAccordion items={faqs} />
 
           {/* Contact Section */}
-          <section className="py-24 bg-linear-to-br from-blue-900 via-blue-800 to-purple-900 text-white relative overflow-hidden">
+          <section className="py-16 bg-brand text-white relative overflow-hidden">
             <div className="absolute inset-0 opacity-10">
               <div className="absolute top-0 left-1/4 w-96 h-96 bg-white rounded-full mix-blend-screen filter blur-3xl"></div>
             </div>
 
             <div className="max-w-6xl mx-auto px-4 relative z-10">
-              <h2 className="text-4xl font-bold mb-16 text-center">{t("anasayfa.contact.title")}</h2>
+              <div className="mb-14 text-center">
+                <p className="mb-3 text-lg font-bold text-gold">{t("anasayfa.contact.title")}</p>
+                <h2 className="text-[6.5vw] font-bold leading-relaxed sm:text-4xl">
+                  <CompanyName legal withLocation pillClassName="border-white/40 text-blue-100" />
+                </h2>
+              </div>
 
               <div className="grid md:grid-cols-2 gap-8">
                 {/* Left card */}
-                <div className="bg-white text-blue-900 rounded-2xl p-10 shadow-xl flex flex-col justify-center">
+                <div className="bg-white text-blue-900 rounded-2xl p-6 sm:p-10 shadow-xl flex flex-col justify-center">
                   <h3 className="text-2xl font-bold mb-6">{t("anasayfa.contact.informationTitle")}</h3>
 
-                  <div className="mb-4">
-                    <p className="text-lg font-semibold">📞 {t("anasayfa.contact.phoneLabel")}</p>
-                    <p className="text-xl font-bold mt-1">{t("navigation.phone")}</p>
+                  <div className="mb-6 grid gap-3 sm:grid-cols-2">
+                    <a href={PHONE_LINK} aria-label={`${t("navigation.callUs")}: ${PHONE_DISPLAY}`} className="flex items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-brand px-4 py-3 text-lg font-bold text-white transition-colors hover:bg-brand-2">
+                      <Phone className="h-5 w-5" aria-hidden="true" />
+                      <span dir="ltr">{PHONE_DISPLAY}</span>
+                    </a>
+                    <a href={whatsappLink(t("anasayfa.whatsapp.message"))} target="_blank" rel="noopener noreferrer" className="flex items-center justify-center gap-2 rounded-lg bg-green-700 px-4 py-3 font-bold text-white transition-colors hover:bg-green-800">
+                      <WhatsAppIcon className="h-5 w-5 flex-none" />
+                      {t("anasayfa.contact.whatsapp")}
+                    </a>
                   </div>
 
-                  <div className="mb-4">
-                    <p className="text-lg font-semibold">✉️ {t("anasayfa.contact.emailLabel")}</p>
-                    {["selaleisitme@gmail.com", "selalealagas@hotmail.com"].map((email) => (
-                      <a key={email} href={`mailto:${email}`} dir="ltr" className="block text-lg font-bold mt-1 break-all hover:underline">
-                        {email}
-                      </a>
-                    ))}
-                  </div>
-
-                  <div>
-                    <p className="text-lg font-semibold">🕓 {t("anasayfa.contact.hoursLabel")}</p>
-                    <p className="mt-1 whitespace-pre-line">
-                      {t("anasayfa.contact.workingDays")}{"\n"}{t("anasayfa.contact.workingHours")}
-                    </p>
-                  </div>
+                  <dl className="space-y-5">
+                    <div className="flex gap-4">
+                      <MapPin className="mt-1 h-6 w-6 flex-none text-blue-700" aria-hidden="true" />
+                      <div>
+                        <dt className="font-semibold text-gray-600">{t("anasayfa.contact.addressLabel")}</dt>
+                        <dd>
+                          <a href={MAPS_URL} target="_blank" rel="noopener noreferrer" className="group block">
+                            <span lang="tr" dir="ltr" className="block text-lg font-bold group-hover:underline">{ADDRESS}</span>
+                            <span className="mt-1 inline-flex items-center gap-1 font-semibold text-blue-700 underline underline-offset-4">
+                              {t("anasayfa.contact.directions")}
+                              <ChevronRight className="h-4 w-4 transition group-hover:translate-x-1 rtl:rotate-180" aria-hidden="true" />
+                            </span>
+                          </a>
+                        </dd>
+                      </div>
+                    </div>
+                    <div className="flex gap-4">
+                      <Mail className="mt-1 h-6 w-6 flex-none text-blue-700" aria-hidden="true" />
+                      <div>
+                        <dt className="font-semibold text-gray-600">{t("anasayfa.contact.emailLabel")}</dt>
+                        {EMAILS.map((email) => (
+                          <dd key={email}>
+                            <a href={`mailto:${email}`} dir="ltr" className="block text-lg font-bold break-all hover:underline">{email}</a>
+                          </dd>
+                        ))}
+                      </div>
+                    </div>
+                    <div className="flex gap-4">
+                      <Clock className="mt-1 h-6 w-6 flex-none text-blue-700" aria-hidden="true" />
+                      <div>
+                        <dt className="font-semibold text-gray-600">{t("anasayfa.contact.hoursLabel")}</dt>
+                        <dd className="text-lg font-bold">
+                          {t("anasayfa.contact.workingDays")}, <span className="whitespace-nowrap">{t("anasayfa.contact.workingHours")}</span>
+                        </dd>
+                      </div>
+                    </div>
+                  </dl>
                 </div>
 
                 {/* Right card: location photos. Pressing a photo opens Google Maps;
                     the arrows and dots sit outside the link so they only change the photo. */}
-                <div dir="ltr" className="relative h-96 rounded-2xl overflow-hidden shadow-xl transform hover:scale-105 transition duration-300">
+                <div dir="ltr" className="relative h-96 md:h-full rounded-2xl overflow-hidden shadow-xl transform hover:scale-105 transition duration-300">
                   <a
-                    href="https://maps.app.goo.gl/BXqB7sb4okM2u4hD9"
+                    href={MAPS_URL}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="group absolute inset-0 block"
@@ -711,40 +753,23 @@ const structuredData = {
           </section>
 
           {/* Bottom CTA Section */}
-          <section className="py-24">
+          <section className="bg-cream py-14">
             <div className="max-w-4xl mx-auto px-4 text-center">
-              <h2 className="text-5xl font-bold text-blue-900 mb-6">{t("anasayfa.bottomCta.title")}</h2>
-              <p className="text-xl text-gray-600 mb-12 leading-relaxed">
+              <h2 className="text-4xl font-bold text-brand mb-4">{t("anasayfa.bottomCta.title")}</h2>
+              <p className="text-xl text-gray-600 mb-8 leading-relaxed">
                 {t("anasayfa.bottomCta.description")}
               </p>
-              <a
-                href="/randevu"
-                className="group bg-linear-to-r from-blue-900 to-purple-900 hover:from-blue-800 hover:to-purple-800 text-white font-bold py-4 px-12 rounded-lg transition transform hover:scale-105 inline-flex items-center gap-2 text-lg shadow-lg" 
+              <Link
+                to="/randevu"
+                className="group bg-accent text-white hover:bg-accent-2 font-bold py-4 px-12 rounded-lg transition-colors inline-flex items-center gap-2 text-lg shadow-lg" 
               >
                 {t("anasayfa.bottomCta.button")}
                 <ChevronRight className="w-6 h-6 group-hover:translate-x-1 transition" />
-              </a>
+              </Link>
             </div>
           </section>
         </div>
 
-        {/* Floating WhatsApp Button */}
-        <a
-          href={`https://api.whatsapp.com/send?phone=905322752414&text=${encodeURIComponent(t("anasayfa.whatsapp.message"))}`}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="fixed bottom-6 right-6 z-50 bg-green-500 hover:bg-green-600 text-white rounded-full p-4 shadow-lg transition transform hover:scale-110"
-          aria-label={t("anasayfa.whatsapp.ariaLabel")}
-        >
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            viewBox="0 0 32 32"
-            fill="currentColor"
-            className="w-8 h-8"
-          >
-            <path d="M16.003 3.002c-7.18 0-13 5.82-13 13 0 2.288.602 4.528 1.747 6.487L3 29l6.67-1.726A12.923 12.923 0 0 0 16 29c7.18 0 13-5.82 13-13s-5.82-13-12.997-13zm0 23.733c-2.1 0-4.154-.547-5.967-1.585l-.427-.247-3.96 1.025 1.058-3.862-.277-.437A10.969 10.969 0 0 1 5.034 16c0-6.05 4.919-10.969 10.969-10.969 6.05 0 10.969 4.919 10.969 10.969s-4.919 10.735-10.969 10.735zm5.97-8.07c-.327-.164-1.946-.962-2.248-1.07-.302-.109-.522-.164-.743.164-.218.327-.854 1.07-1.047 1.292-.191.218-.382.246-.708.082-.327-.164-1.381-.51-2.63-1.625-.972-.867-1.625-1.94-1.818-2.268-.191-.327-.021-.505.144-.668.149-.148.327-.382.491-.573.164-.191.218-.327.327-.546.109-.218.055-.41-.027-.573-.082-.164-.743-1.795-1.018-2.459-.267-.64-.537-.55-.743-.561l-.637-.011c-.218 0-.573.082-.873.382-.3.3-1.145 1.118-1.145 2.724 0 1.606 1.172 3.157 1.337 3.374.164.218 2.309 3.525 5.593 4.946.782.337 1.392.538 1.868.687.785.25 1.498.214 2.063.13.63-.094 1.946-.795 2.22-1.562.273-.764.273-1.42.191-1.562-.082-.137-.3-.218-.627-.382z" />
-          </svg>
-        </a>
       </div>
     </>
   );

@@ -5,7 +5,7 @@ import "./ChristmasTheme.css";
 
 /**
  * New year (Mutlu Yıllar) theme: snow, a greeting card, a Santa hat on the
- * home page logo, a red-white stripe with string lights under the home page
+ * top bar logo, a red-white stripe with string lights under the home page
  * header, and snow on the "Randevu Al" button.
  *
  * It comes back every year: it turns itself on and off by date in the
@@ -158,16 +158,16 @@ export default function ChristmasTheme() {
   );
 }
 
-/** Santa hat for the home page logo; place it inside the logo's positioned box. */
+/** Santa hat worn by the tulip of the top bar logo; place it inside the logo's positioned box. */
 export function SantaHat() {
   const active = useChristmasSeason();
   if (!active) return null;
   return (
-    <svg className="xmas-hat" viewBox="0 0 64 56" aria-hidden="true">
-      <path d="M6 44 C 14 18, 34 2, 52 10 C 46 16, 44 26, 46 40 Z" fill="#c0504d" />
-      <path d="M30 8 C 40 4, 50 6, 52 10 C 46 12, 40 12, 30 8 Z" fill="#a8403e" opacity=".5" />
-      <rect x="2" y="40" width="50" height="12" rx="6" fill="#fff" />
-      <circle cx="54" cy="10" r="7" fill="#fff" />
+    <svg className="xmas-hat" viewBox="0 0 60 44" aria-hidden="true">
+      <path d="M6 33 C 7 17, 18 3, 33 2 C 45 2, 53 9, 54 20 C 50 16, 46 15, 43 17 C 47 23, 50 28, 51 33 Z" fill="#c0504d" />
+      <path d="M43 17 C 40 12, 35 9, 29 8 C 35 8, 41 10, 46 16 Z" fill="#8f3431" opacity=".55" />
+      <rect x="2" y="30" width="54" height="12" rx="6" fill="#fff" />
+      <circle cx="54" cy="21" r="5.5" fill="#fff" />
     </svg>
   );
 }

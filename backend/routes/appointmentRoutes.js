@@ -54,8 +54,8 @@ router.post("/", async (req, res) => {
   const name = String(req.body.name || "").trim();
   const phone = String(req.body.phone || "").trim();
   const email = String(req.body.email || "").trim();
-  if (!name || !phone || !email) {
-    return res.status(400).json({ error: "Ad soyad, telefon ve e-posta zorunludur." });
+  if (!name || !phone) {
+    return res.status(400).json({ error: "Ad soyad ve telefon zorunludur." });
   }
 
   // The form sends local midnight; store only the Turkey calendar day (a DATE column),
@@ -69,7 +69,7 @@ router.post("/", async (req, res) => {
   const appointment = {
     full_name: name,
     phone,
-    email,
+    email, // optional; stored as "" when left out because the column is NOT NULL
     age: Number.isNaN(age) ? null : age,
     issue: String(req.body.issue || "").trim() || null,
     appointment_date: day,
@@ -126,7 +126,7 @@ async function sendEmailToCompany(appointment) {
       <h3>Yeni Randevu Talebi</h3>
       <p><strong>Ad Soyad:</strong> ${escapeHtml(appointment.full_name)}</p>
       <p><strong>Telefon:</strong> ${escapeHtml(appointment.phone)}</p>
-      <p><strong>E-posta:</strong> ${escapeHtml(appointment.email)}</p>
+      <p><strong>E-posta:</strong> ${escapeHtml(appointment.email || "Belirtilmedi")}</p>
       <p><strong>Tarih:</strong> ${appointment.appointment_date.split("-").reverse().join(".")}</p>
       <p><strong>Saat:</strong> ${escapeHtml(appointment.appointment_time)}</p>
       ${appointment.issue ? `<p><strong>İşitme Problemi:</strong> ${escapeHtml(appointment.issue)}</p>` : ""}

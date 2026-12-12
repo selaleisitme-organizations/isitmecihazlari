@@ -1,5 +1,6 @@
 import { Route, Routes } from "react-router-dom";
 
+import SiteLayout from "./components/SiteLayout.jsx";
 import Anasayfa from "./pages/Anasayfa";
 import AudioServis from "./pages/AudioServisiUygulamasi";
 import Hakkimizda from "./pages/Hakkimizda.jsx";
@@ -17,17 +18,19 @@ import UrunKatalogu from "./pages/UrunKatalogu";
 export default function AppRoutes() {
   return (
     <Routes>
-      <Route path="/" element={<Anasayfa />} />
-      <Route path="/randevu" element={<RandevuSistemi />} />
-      <Route path="/urun-katalogu" element={<UrunKatalogu />} />
-      <Route path="/kulak-kalibi" element={<KulakKalibi />} />
-      <Route path="/terapi-programi" element={<TerapiProgrami />} />
-      <Route path="/odeme-planlari" element={<OdemePlanlari />} />
-      <Route path="/audio-servis" element={<AudioServis />} />
-      <Route path="/hakkimizda" element={<Hakkimizda />} />
-      <Route path="/isitme-testi" element={<IsitmeTesti />} />
-      <Route path="/online-test" element={<OnlineTest />} />
-      <Route path="*" element={<NotFound />} />
+      <Route element={<SiteLayout />}>
+        <Route path="/" element={<Anasayfa />} />
+        <Route path="/randevu" element={<RandevuSistemi />} />
+        <Route path="/urun-katalogu" element={<UrunKatalogu />} />
+        <Route path="/kulak-kalibi" element={<KulakKalibi />} />
+        <Route path="/terapi-programi" element={<TerapiProgrami />} />
+        <Route path="/odeme-planlari" element={<OdemePlanlari />} />
+        <Route path="/audio-servis" element={<AudioServis />} />
+        <Route path="/hakkimizda" element={<Hakkimizda />} />
+        <Route path="/isitme-testi" element={<IsitmeTesti />} />
+        <Route path="/online-test" element={<OnlineTest />} />
+        <Route path="*" element={<NotFound />} />
+      </Route>
     </Routes>
   );
 }

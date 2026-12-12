@@ -1,4 +1,4 @@
-# robots.txt for Şelale İşitme Merkezi
+# robots.txt for Selale İşitme Cihazları
 
 # Allow all search engines
 User-agent: *
