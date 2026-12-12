@@ -45,7 +45,10 @@ export default function SiteLayout() {
   const { pathname } = useLocation();
 
   // The router keeps the scroll position between pages; start each page at its top.
-  useEffect(() => window.scrollTo(0, 0), [pathname]);
+  // Keep the braces: newer Chrome returns a Promise from scrollTo, and an effect that returns one blanks the whole site.
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
 
   return (
     <>
