@@ -41,7 +41,7 @@ const SEO = ({
     updateMetaTag('description', description);
     updateMetaTag('keywords', keywords);
     updateMetaTag('robots', noindex ? 'noindex, follow' : 'index, follow');
-    updateMetaTag('author', 'Şelale İşitme Merkezi');
+    updateMetaTag('author', 'Selale İşitme Cihazları');
 
     // Open Graph tags
     updateMetaTag('og:title', title, true);
@@ -50,7 +50,7 @@ const SEO = ({
     updateMetaTag('og:image', `${siteUrl}${ogImage}`, true);
     updateMetaTag('og:type', 'website', true);
     updateMetaTag('og:locale', 'tr_TR', true);
-    updateMetaTag('og:site_name', 'Şelale İşitme Merkezi', true);
+    updateMetaTag('og:site_name', 'Selale İşitme Cihazları', true);
 
     // Twitter tags
     updateMetaTag('twitter:card', 'summary_large_image');

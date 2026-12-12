@@ -1,18 +1,16 @@
 import { useEffect, useState } from 'react';
+import CompanyName from '../components/CompanyName';
 import SEO from '../components/SEO';
 import { seoFor } from '../seo/pages';
-import { ChevronLeft, ChevronRight, Check, Calendar, Clock, User, X, Menu, Phone, MapPin } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { ChevronLeft, ChevronRight, Check, Calendar, Clock, User } from 'lucide-react';
 import API_BASE_URL from '../config';
 import { useTranslation } from 'react-i18next';
-
 
 export default function RandevuSistemi() {
   const { t, i18n } = useTranslation();
   const [step, setStep] = useState(1);
   const [selectedDate, setSelectedDate] = useState(null);
   const [selectedTime, setSelectedTime] = useState(null);
-  const [sidebarOpen, setSidebarOpen] = useState(false);
   const [currentMonth, setCurrentMonth] = useState(new Date());
   const [formData, setFormData] = useState({
     name: '',
@@ -27,19 +25,6 @@ export default function RandevuSistemi() {
   const [error, setError] = useState('');
   const [bookedTimes, setBookedTimes] = useState([]);
   const [slotsLoading, setSlotsLoading] = useState(false);
-
-  const navLinks = [
-    { to: "/", label: t("navigation.home"), active: false },
-    { to: "/randevu", label: t("navigation.appointment"), active: true },
-    { to: "/terapi-programi", label: t("navigation.rehabilitation"), active: false },
-    { to: "/urun-katalogu", label: t("navigation.productCatalog"), active: false },
-    { to: "/kulak-kalibi", label: t("navigation.earMould"), active: false },
-    { to: "/odeme-planlari", label: t("navigation.sgk"), active: false },
-    { to: "/audio-servis", label: t("navigation.phoneApp"), active: false },
-    { to: "/hakkimizda", label: t("navigation.about"), active: false },
-    { to: "/isitme-testi", label: t("navigation.hearingTest"), active: false },
-    { to: "/online-test", label: t("navigation.freeHearingTest"), active: false },
-  ];
 
   const localeCode = i18n.language === 'ar' ? 'ar-EG' : i18n.language === 'en' ? 'en-US' : 'tr-TR';
 
@@ -136,13 +121,15 @@ export default function RandevuSistemi() {
   };
 
   const handleSubmit = async () => {
-    if (!formData.name || !formData.phone || !formData.email) {
+    if (!formData.name || !formData.phone) {
       setError(t("appointmentPage.form.requiredFieldsError"));
       return;
     }
 
+    // The email address is optional, but when there is one it must be usable.
+    const email = formData.email.trim();
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!emailRegex.test(formData.email)) {
+    if (email && !emailRegex.test(email)) {
       setError(t("appointmentPage.form.invalidEmail"));
       return;
     }
@@ -155,7 +142,7 @@ export default function RandevuSistemi() {
       time: selectedTime,
       name: formData.name,
       phone: formData.phone,
-      email: formData.email,
+      email,
       age: formData.age || '',
       issue: formData.issue || '',
       website: formData.website
@@ -222,81 +209,16 @@ export default function RandevuSistemi() {
   }
 
   return (
-    <div className="min-h-screen bg-white relative">
+    <div className="min-h-screen bg-mist relative overflow-hidden">
       <SEO {...seoFor("/randevu")} />
- {/*for navigation  */}
 
-<button
-  onClick={() => setSidebarOpen(true)}
-  aria-label={t("navigation.menu")}
-  className={`fixed top-6 left-6 z-50 bg-blue-900 hover:bg-blue-800 text-white p-3 rounded-lg shadow-lg focus:outline-none transition-opacity duration-300 ${
-    sidebarOpen ? 'opacity-0 pointer-events-none' : 'opacity-100'
-  }`}
->
-  <Menu className="w-6 h-6" />
-</button>
-
-      <aside
-        className={`fixed top-0 left-0 h-full w-64 max-w-[70vw] z-40 transform transition-transform duration-300 ease-in-out ${
-          sidebarOpen ? "translate-x-0" : "-translate-x-full"
-        }`}
-        style={{
-          background: "rgba(255,255,255,0.85)",
-          backdropFilter: "blur(8px)",
-          WebkitBackdropFilter: "blur(8px)",
-          boxShadow: "0 10px 30px rgba(2,6,23,0.12)",
-          borderRight: "1px solid rgba(0,0,0,0.06)",
-        }}
-      >
-        <div className="flex items-center justify-between p-5 border-b border-gray-200">
-          <h3 className="text-lg font-bold text-blue-900">{t("navigation.menu")}</h3>
-          <button
-            onClick={() => setSidebarOpen(false)}
-            className="p-1 text-gray-600 hover:text-gray-900 focus:outline-none"
-          >
-            <X className="w-5 h-5" />
-          </button>
-        </div>
-
-        {/* Sidebar Logo */}
-        <div className="flex justify-center py-6">
-          <img
-            src="/images/selaleLogo.jpeg"
-            alt="Şelale İşitme Merkezi Logosu"
-            className="w-32 h-auto rounded-lg shadow-sm"
-          />
-        </div>
-
-        <nav className="p-5 space-y-3">
-          {navLinks.map((link) => (
-            <Link
-              key={link.to}
-              to={link.to}
-              onClick={() => setSidebarOpen(false)}
-              className={`block font-medium ${link.active ? 'text-blue-900 font-semibold' : 'text-gray-800 hover:text-blue-900'}`}
-            >
-              {link.label}
-            </Link>
-          ))}
-        </nav> 
-
-        <div style={{ marginTop: "auto" }} className="p-5 border-t border-gray-200">
-          <div className="flex items-center gap-3 mb-2">
-            <Phone className="w-5 h-5 text-blue-900" />
-            <span className="text-gray-800 font-medium">{t("navigation.phone")}</span>
-          </div>
-          <div className="flex items-center gap-3">
-            <MapPin className="w-5 h-5 text-blue-900" />
-            <span className="text-gray-800 font-medium">{t("navigation.address")}</span>
-          </div>
-        </div>
-      </aside>
-
-
-    <div className="min-h-screen bg-linear-to-br from-blue-50 to-purple-50 p-4">
+    <div className="min-h-screen bg-linear-to-br from-blue-50 to-purple-50 px-4 py-10">
       <div className="max-w-4xl mx-auto">
         {/* Header */}
         <div className="text-center mb-12">
+          <p className="mb-3 text-lg font-bold text-blue-700">
+            <CompanyName withLocation />
+          </p>
           <h1 className="text-4xl font-bold text-gray-900 mb-2">{t("appointmentPage.header.title")}</h1>
           <p className="text-gray-600 text-lg">{t("appointmentPage.header.description")}</p>
         </div>
@@ -539,7 +461,7 @@ export default function RandevuSistemi() {
                 </div>
 
                 <div>
-                  <label className="block text-gray-700 font-semibold mb-2">{t("appointmentPage.form.email")} *</label>
+                  <label className="block text-gray-700 font-semibold mb-2">{t("appointmentPage.form.email")} <span className="font-normal text-gray-500">({t("appointmentPage.form.optional")})</span></label>
                   <input
                     type="email"
                     name="email"

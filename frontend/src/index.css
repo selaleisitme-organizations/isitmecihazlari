@@ -1,1 +1,20 @@
 @import "tailwindcss";
+
+/* Navy leads, burgundy is kept for the main action, muted gold for small details. Values come from the logo. */
+@theme {
+  --color-brand: #16233f;
+  --color-brand-2: #24375f;
+  --color-brand-dark: #0f1930;
+  --color-accent: #8f2433;
+  --color-accent-2: #a63343;
+  --color-gold: #cfae6d;
+  --color-cream: #f8f6f2;
+  --color-mist: #eef2f8;
+
+  /* the blue and purple classes used across the pages */
+  --color-blue-50: #f3f6fa; --color-blue-100: #e6ecf5; --color-blue-200: #ccd7e8; --color-blue-300: #a9bad4;
+  --color-blue-400: #7389b0; --color-blue-500: #4a6391; --color-blue-600: #24375f; --color-blue-700: #35507f;
+  --color-blue-800: #24375f; --color-blue-900: #16233f;
+  --color-purple-50: #f8f6f2; --color-purple-100: #eef2f8; --color-purple-600: #16233f; --color-purple-700: #24375f;
+  --color-purple-800: #24375f; --color-purple-900: #0f1930;
+}

@@ -8,79 +8,66 @@
 // Wording rules (owner, 2026-11-25): no device brand or model names (medical device advertising rules), no
 // superlatives or guarantees, no try-before-you-buy, and the clinic test is not called free. The online test
 // on this site is free, so it may say so. The clinic is SGK-contracted (confirmed 2026-11-25).
-import tr from "../locales/tr.json";
 
 export const SITE_URL = "https://www.selaleisitme.com";
-export const SITE_NAME = "Şelale İşitme";
+export const SITE_NAME = "Selale İşitme Cihazları";
+// The company name (owner, 2026-12-12), written with a plain S. "Sarıyer" is the location, never part of the name, and the
+// company is not called "İşitme Merkezi" or "İşitme Cihazı Merkezi".
+export const COMPANY_NAME = "SELALE İŞİTME CİHAZLARI";
+export const COMPANY_SUFFIX = "San. ve Tic. AŞ.";
 export const DEFAULT_OG_IMAGE = "/images/anasayfaBigPic.jpeg";
-
-// FAQ answers as Google reads them (schema.org FAQPage), from the same Turkish texts the page shows.
-function faqPage(items) {
-  return {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: items.map(({ q, a }) => ({
-      "@type": "Question",
-      name: q,
-      acceptedAnswer: { "@type": "Answer", text: a },
-    })),
-  };
-}
 
 export const PAGES = {
   "/": {
-    title: "Sarıyer İşitme Cihazı Merkezi | Şelale İşitme",
+    title: "Selale İşitme Cihazları | Sarıyer'de İşitme Cihazı ve İşitme Testi",
     description:
       "SGK anlaşmalı işitme merkezi. Sarıyer'de işitme testi, kulağınıza özel kalıpla işitme cihazı uygulaması, bakım ve adaptasyon takibi. ☎ 0532 275 24 14",
     ogImage: DEFAULT_OG_IMAGE,
   },
   "/randevu": {
-    title: "İşitme Testi Randevusu | Şelale İşitme Sarıyer",
-    description: "Sarıyer Şelale İşitme'de işitme testi ve değerlendirme için online randevu talebinizi oluşturun.",
+    title: "İşitme Testi Randevusu | Selale İşitme Cihazları, Sarıyer",
+    description: "Sarıyer'de, Selale İşitme Cihazları'nda işitme testi ve değerlendirme için online randevu talebinizi oluşturun.",
   },
   "/urun-katalogu": {
-    title: "İşitme Cihazı Modelleri | Şelale İşitme Sarıyer",
+    title: "İşitme Cihazı Modelleri | Selale İşitme Cihazları, Sarıyer",
     description:
       "Kanal içi, kulak arkası, şarjlı ve Bluetooth işitme cihazı tiplerinin özelliklerini inceleyin; size uygun tipi testten sonra birlikte seçelim.",
     ogImage: "/images/products/SR_Li_8.png",
   },
   "/kulak-kalibi": {
-    title: "Kulağa Özel İşitme Cihazı Kalıbı | Şelale İşitme Sarıyer",
+    title: "Kulağa Özel İşitme Cihazı Kalıbı | Selale İşitme Cihazları",
     description:
-      "Hazır numaralı başlık yerine kulağınızdan ölçü alarak size özel kalıp hazırlıyoruz. Süreç, bakım ve sık sorulan sorular. ☎ 0532 275 24 14",
-    structuredData: faqPage(tr.earMouldPage.faq),
+      "Hazır numaralı başlık yerine kulağınızdan ölçü alarak size özel kalıp hazırlıyoruz. Ölçü, uygulama ve bakım süreci. ☎ 0532 275 24 14",
   },
   "/terapi-programi": {
-    title: "İşitsel Rehabilitasyon ve Kulak Çınlaması | Şelale İşitme",
+    title: "İşitsel Rehabilitasyon ve Kulak Çınlaması | Selale İşitme Cihazları",
     description:
       "İşitme cihazına alışmayı destekleyen işitsel rehabilitasyon, kulak çınlaması programı ve kişiye özel takip süreci. Randevu: 0532 275 24 14",
     ogImage: "/images/kid.png",
   },
   "/odeme-planlari": {
-    title: "SGK Anlaşmalı İşitme Cihazı ve Ödeme | Şelale İşitme",
+    title: "SGK Anlaşmalı İşitme Cihazı ve Ödeme | Selale İşitme Cihazları",
     description:
       "SGK anlaşmalı merkezimizde SGK katkısıyla işitme cihazı alma süreci ve ödeme seçenekleri. Ayrıntılar için Sarıyer merkezimizi arayın.",
-    structuredData: faqPage(tr.sgkPage.faq),
   },
   "/audio-servis": {
-    title: "İşitme Cihazı Telefon Uygulamaları | Şelale İşitme",
+    title: "İşitme Cihazı Telefon Uygulamaları | Selale İşitme Cihazları",
     description:
       "İşitme cihazınızı telefondan yönetin: ses ve program ayarı, pil durumu, kayıp cihazı bulma. Kurulumda yardımcı oluyoruz.",
     ogImage: "/images/products/hearing-aid-app.jpg",
   },
   "/hakkimizda": {
-    title: "Hakkımızda | Şelale İşitme Sarıyer",
+    title: "Hakkımızda | Selale İşitme Cihazları, Sarıyer",
     description:
-      "Şelale İşitme; Sarıyer'de işitme değerlendirmesi, kulağa özel kalıp, işitme cihazı uygulaması ve satış sonrası bakımla hizmet verir.",
+      "Selale İşitme Cihazları; Sarıyer'de işitme değerlendirmesi, kulağa özel kalıp, işitme cihazı uygulaması ve satış sonrası bakımla hizmet verir.",
   },
   "/isitme-testi": {
-    title: "Sarıyer'de İşitme Testi | Şelale İşitme",
+    title: "Sarıyer'de İşitme Testi | Selale İşitme Cihazları",
     description:
-      "Merkezimizde işitme testi: nasıl yapılır, odyogram nasıl okunur, ne zaman test yaptırmalı. Ayrıntılı testler ücretlidir; bilgi için arayın. ☎ 0532 275 24 14",
-    structuredData: faqPage(tr.hearingTestPage.faq),
+      "Kliniğimizde işitme testi: nasıl yapılır, odyogram nasıl okunur, ne zaman test yaptırmalı. Ayrıntılı testler ücretlidir; bilgi için arayın. ☎ 0532 275 24 14",
   },
   "/online-test": {
-    title: "Ücretsiz Online İşitme Testi | Şelale İşitme",
+    title: "Ücretsiz Online İşitme Testi | Selale İşitme Cihazları",
     description:
       "Birkaç dakikalık ücretsiz online işitme testiyle işitmenizi kontrol edin; sonucu merkezimizde ayrıntılı testle değerlendirelim.",
     ogImage: "/images/IC.png",
@@ -88,7 +75,7 @@ export const PAGES = {
 };
 
 export const NOT_FOUND = {
-  title: "Sayfa bulunamadı | Şelale İşitme",
+  title: "Sayfa bulunamadı | Selale İşitme Cihazları",
   description: "Aradığınız sayfa bulunamadı. Anasayfaya dönebilir ya da bizi arayabilirsiniz: 0532 275 24 14",
 };
 
@@ -97,15 +84,16 @@ export const BUSINESS = {
   "@context": "https://schema.org",
   "@type": "MedicalBusiness",
   "@id": `${SITE_URL}/#business`,
-  name: "Şelale İşitme",
-  alternateName: "Şelale İşitme Cihazları",
+  name: SITE_NAME,
+  legalName: `${COMPANY_NAME} ${COMPANY_SUFFIX}`,
+  alternateName: "Şelale İşitme Cihazları", // the spelling on the shop sign and the Google listing; not shown on the page
   description:
-    "Şelale İşitme, İstanbul Sarıyer'de hizmet veren SGK anlaşmalı bir işitme merkezidir. İşitme değerlendirmesi, işitme cihazı uygulaması, kulağa özel kalıp, cihaz bakım ve onarımı, adaptasyon takibi ve işitsel rehabilitasyon hizmetleri sunar.",
+    "Selale İşitme Cihazları, İstanbul Sarıyer'de hizmet veren SGK anlaşmalı bir işitme merkezidir. İşitme değerlendirmesi, işitme cihazı uygulaması, kulağa özel kalıp, cihaz bakım ve onarımı, adaptasyon takibi ve işitsel rehabilitasyon hizmetleri sunar.",
   url: `${SITE_URL}/`,
   telephone: "+905322752414",
   email: "selaleisitme@gmail.com",
-  image: `${SITE_URL}/images/selaleLogo.jpeg`,
-  logo: `${SITE_URL}/images/selaleLogo.jpeg`,
+  image: `${SITE_URL}/images/logo-s.png`,
+  logo: `${SITE_URL}/images/logo-s.png`,
   hasMap: "https://maps.app.goo.gl/BXqB7sb4okM2u4hD9",
   address: {
     "@type": "PostalAddress",

@@ -1,99 +1,16 @@
-import { Link } from 'react-router-dom';
 import SEO from '../components/SEO';
 import { seoFor } from '../seo/pages';
-import { X, Menu, Phone, MapPin } from 'lucide-react';
-import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 export default function OdemePlanlari() {
   const { t } = useTranslation();
-  const [sidebarOpen, setSidebarOpen] = useState(false);
   const list = (key) => t(`sgkPage.${key}`, { returnObjects: true });
 
-  const navLinks = [
-    { to: "/", label: t("navigation.home"), active: false },
-    { to: "/randevu", label: t("navigation.appointment"), active: false },
-    { to: "/terapi-programi", label: t("navigation.rehabilitation"), active: false },
-    { to: "/urun-katalogu", label: t("navigation.productCatalog"), active: false },
-    { to: "/kulak-kalibi", label: t("navigation.earMould"), active: false },
-    { to: "/odeme-planlari", label: t("navigation.sgk"), active: true },
-    { to: "/audio-servis", label: t("navigation.phoneApp"), active: false },
-    { to: "/hakkimizda", label: t("navigation.about"), active: false },
-    { to: "/isitme-testi", label: t("navigation.hearingTest"), active: false },
-    { to: "/online-test", label: t("navigation.freeHearingTest"), active: false },
-  ];
-
   return (
-    <div className="min-h-screen bg-white relative">
+    <div className="min-h-screen bg-mist relative overflow-hidden">
       <SEO {...seoFor("/odeme-planlari")} />
-      <button
-        onClick={() => setSidebarOpen(true)}
-        aria-label={t("navigation.menu")}
-        className={`fixed top-6 left-6 z-50 bg-blue-900 hover:bg-blue-800 text-white p-3 rounded-lg shadow-lg focus:outline-none transition-opacity duration-300 ${
-          sidebarOpen ? 'opacity-0 pointer-events-none' : 'opacity-100'
-        }`}
-      >
-        <Menu className="w-6 h-6" />
-      </button>
-
-      <aside
-        className={`fixed top-0 left-0 h-full w-64 max-w-[70vw] z-40 transform transition-transform duration-300 ease-in-out ${
-          sidebarOpen ? "translate-x-0" : "-translate-x-full"
-        }`}
-        style={{
-          background: "rgba(255,255,255,0.85)",
-          backdropFilter: "blur(8px)",
-          WebkitBackdropFilter: "blur(8px)",
-          boxShadow: "0 10px 30px rgba(2,6,23,0.12)",
-          borderRight: "1px solid rgba(0,0,0,0.06)",
-        }}
-      >
-        <div className="flex items-center justify-between p-5 border-b border-gray-200">
-          <h3 className="text-lg font-bold text-blue-900">{t("navigation.menu")}</h3>
-          <button
-            onClick={() => setSidebarOpen(false)}
-            className="p-1 text-gray-600 hover:text-gray-900 focus:outline-none"
-          >
-            <X className="w-5 h-5" />
-          </button>
-        </div>
-
-        {/* Sidebar Logo */}
-        <div className="flex justify-center py-6">
-          <img
-            src="/images/selaleLogo.jpeg"
-            alt="Şelale İşitme Merkezi Logosu"
-            className="w-32 h-auto rounded-lg shadow-sm"
-          />
-        </div>
-
-        <nav className="p-5 space-y-3">
-          {navLinks.map((link) => (
-            <Link
-              key={link.to}
-              to={link.to}
-              onClick={() => setSidebarOpen(false)}
-              className={`block font-medium ${link.active ? 'text-blue-900 font-semibold' : 'text-gray-800 hover:text-blue-900'}`}
-            >
-              {link.label}
-            </Link>
-          ))}
-        </nav>
-
-        <div style={{ marginTop: "auto" }} className="p-5 border-t border-gray-200">
-          <div className="flex items-center gap-3 mb-2">
-            <Phone className="w-5 h-5 text-blue-900" />
-            <span className="text-gray-800 font-medium">{t("navigation.phone")}</span>
-          </div>
-          <div className="flex items-center gap-3">
-            <MapPin className="w-5 h-5 text-blue-900" />
-            <span className="text-gray-800 font-medium">{t("navigation.address")}</span>
-          </div>
-        </div>
-      </aside>
-
       {/* Main Content */}
-      <div className="py-16 px-4 md:px-12 bg-linear-to-br from-blue-50 to-white-900 min-h-screen">
+      <div className="py-16 px-4 md:px-12 bg-linear-to-br from-blue-50 to-blue-50 min-h-screen">
         <div className="max-w-4xl mx-auto">
           {/* Header */}
           <h1 className="text-5xl md:text-6xl font-bold text-center mb-12 text-blue-900">
@@ -156,8 +73,7 @@ export default function OdemePlanlari() {
             </div>
           </div>
 
-          {/* SGK process, what to bring, notes and FAQ (texts in locales/*.json under sgkPage; the FAQ's
-              structured data comes from seo/pages.js) */}
+          {/* SGK process, what to bring and notes (texts in locales/*.json under sgkPage) */}
           <section className="bg-white rounded-2xl shadow-lg p-8 mb-10" aria-labelledby="sgk-adimlar">
             <h2 id="sgk-adimlar" className="text-2xl md:text-3xl font-bold text-blue-900 mb-6">{t("sgkPage.stepsTitle")}</h2>
             <ol className="space-y-5">
@@ -189,18 +105,6 @@ export default function OdemePlanlari() {
               </ul>
             </section>
           </div>
-
-          <section className="bg-white rounded-2xl shadow-lg p-8 mb-16" aria-labelledby="sgk-sss">
-            <h2 id="sgk-sss" className="text-2xl font-bold text-blue-900 mb-4">{t("sgkPage.faqTitle")}</h2>
-            <div className="space-y-3">
-              {list("faq").map((item) => (
-                <details key={item.q} className="rounded-lg border border-gray-200 p-4">
-                  <summary className="cursor-pointer font-semibold text-gray-900">{item.q}</summary>
-                  <p className="mt-3 text-gray-700 leading-relaxed">{item.a}</p>
-                </details>
-              ))}
-            </div>
-          </section>
 
           {/* CTA Button */}
           <div className="text-center">

@@ -25,8 +25,8 @@ export default function LanguageSwitcher() {
   };
 
   return (
-    <div className="inline-flex items-center gap-2 rounded-lg border border-gray-300 bg-white px-3 py-2 shadow-sm">
-      <Globe size={18} className="text-gray-600" />
+    <div className="inline-flex items-center gap-2 rounded-lg border border-gray-300 bg-white px-3 py-2 shadow-sm lg:py-1">
+      <Globe size={18} className="text-gray-600 max-sm:hidden" />
       <select
         value={currentLang}
         onChange={handleLanguageChange}
