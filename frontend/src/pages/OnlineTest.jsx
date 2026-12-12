@@ -1,5 +1,5 @@
 import { Headphones } from 'lucide-react';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import SEO from '../components/SEO';
 import { seoFor } from '../seo/pages'; 
@@ -26,6 +26,9 @@ export default function OnlineTest() {
   const [playing, setPlaying] = useState(false);
   const [testDone, setTestDone] = useState(false);
   const [headphonesChecked, setHeadphonesChecked] = useState(false);
+
+  // Each step is shorter than the one before; without this a phone stays scrolled down on an empty part of the page.
+  useEffect(() => window.scrollTo(0, 0), [headphonesChecked, step, testDone]);
 
   const frequencies = [250, 500, 1000, 2000, 4000, 8000];
   const dbLevels = [-10, 0, 25, 30, 40, 45, 55, 75, 90, 95];
