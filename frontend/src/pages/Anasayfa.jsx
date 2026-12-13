@@ -215,7 +215,7 @@ const structuredData = {
 
           {/* Stats Section */}
           <section className="bg-brand py-10 text-white">
-            <div className="mx-auto grid max-w-6xl grid-cols-2 gap-8 px-4 md:grid-cols-4">
+            <div className="mx-auto grid max-w-6xl grid-cols-2 gap-8 px-4 lg:grid-cols-[1fr_1fr_1fr_auto]">
               {[
                 { icon: Users, label: t("anasayfa.stats.satisfiedPatients"), value: t("anasayfa.stats.patientsValue") },
                 { icon: Award, label: t("anasayfa.stats.successRate"), value: t("anasayfa.stats.successValue") },

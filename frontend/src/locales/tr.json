@@ -27,11 +27,11 @@
     "phone": "0532 275 24 14",
     "email": "selalealagas@hotmail.com",
     "address": "Merkez Mah., Sarıyer",
-    "earMould": "Kulağa Özel Kalıp",
+    "accessories": "Aksesuarlar",
     "hearingTest": "Klinikte İşitme Testi",
     "sgkShort": "SGK",
     "hearingTestShort": "İşitme Testi",
-    "more": "Daha Fazla",
+    "rehabilitationShort": "Rehabilitasyon",
     "closeMenu": "Menüyü kapat",
     "call": "Ara",
     "callUs": "Bizi arayın",
@@ -48,7 +48,7 @@
       "successRate": "Başarı Oranı",
       "yearsExperience": "Yıl Deneyim",
       "healthProfessional": "Sağlık Profesyoneli",
-      "healthProfessionalName": "Şelale Alağaş",
+      "healthProfessionalName": "Ody. Şelale Alağaş",
       "patientsValue": "2500+",
       "successValue": "%99",
       "experienceValue": "35+"
@@ -937,6 +937,19 @@
     "reminder": "Yeni yıla işitme kontrolüyle başlayın.",
     "button": "Randevu Al",
     "close": "Kapat"
+  },
+  "accessoriesPage": {
+    "title": "Aksesuarlar",
+    "photos": {
+      "batteries": "İşitme cihazı pilleri",
+      "receiver": "İşitme cihazı hoparlörü",
+      "earTip": "Kulak ucu",
+      "filter": "Kir filtresi",
+      "tube": "İşitme cihazı hortumu",
+      "adaptor": "Hortum adaptörü",
+      "earhook": "İşitme cihazı boynuzu",
+      "clip": "Klipsli tutacak"
+    }
   },
   "earMouldPage": {
     "eyebrow": "Selale İşitme Cihazları · Sarıyer",

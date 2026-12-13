@@ -35,9 +35,9 @@ export const PAGES = {
     ogImage: "/images/products/SR_Li_8.png",
   },
   "/kulak-kalibi": {
-    title: "Kulağa Özel İşitme Cihazı Kalıbı | Selale İşitme Cihazları",
+    title: "İşitme Cihazı Aksesuarları ve Kalıp | Selale İşitme Cihazları",
     description:
-      "Hazır numaralı başlık yerine kulağınızdan ölçü alarak size özel kalıp hazırlıyoruz. Ölçü, uygulama ve bakım süreci. ☎ 0532 275 24 14",
+      "İşitme cihazı pilleri, kulak uçları, filtreler ve hortumlar; kulağınızdan ölçü alarak hazırladığımız size özel kalıp. ☎ 0532 275 24 14",
   },
   "/terapi-programi": {
     title: "İşitsel Rehabilitasyon ve Kulak Çınlaması | Selale İşitme Cihazları",
