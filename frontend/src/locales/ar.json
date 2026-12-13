@@ -27,11 +27,11 @@
     "phone": "0532 275 24 14",
     "email": "selalealagas@hotmail.com",
     "address": "حي مركز، ساريير",
-    "earMould": "قالب أذن مخصص",
+    "accessories": "الملحقات",
     "hearingTest": "اختبار السمع في العيادة",
     "sgkShort": "دعم SGK",
     "hearingTestShort": "اختبار السمع",
-    "more": "المزيد",
+    "rehabilitationShort": "إعادة التأهيل",
     "closeMenu": "إغلاق القائمة",
     "call": "اتصل",
     "callUs": "اتصلوا بنا",
@@ -48,7 +48,7 @@
       "successRate": "نسبة النجاح",
       "yearsExperience": "سنوات من الخبرة",
       "healthProfessional": "أخصائية رعاية صحية",
-      "healthProfessionalName": "شلاله ألا غاش",
+      "healthProfessionalName": "أخصائية السمع شلاله ألا غاش",
       "patientsValue": "+2500",
       "successValue": "99٪",
       "experienceValue": "+35"
@@ -937,6 +937,19 @@
     "reminder": "ابدأوا العام الجديد بفحص للسمع.",
     "button": "احجز موعدًا",
     "close": "إغلاق"
+  },
+  "accessoriesPage": {
+    "title": "الملحقات",
+    "photos": {
+      "batteries": "بطاريات أجهزة السمع",
+      "receiver": "سماعة جهاز السمع",
+      "earTip": "طرف الأذن",
+      "filter": "فلتر الشمع",
+      "tube": "أنبوب جهاز السمع",
+      "adaptor": "محوّل الأنبوب",
+      "earhook": "خطّاف جهاز السمع",
+      "clip": "حبل تثبيت بمشبك"
+    }
   },
   "earMouldPage": {
     "eyebrow": "شلاله لأجهزة السمع · ساريير",

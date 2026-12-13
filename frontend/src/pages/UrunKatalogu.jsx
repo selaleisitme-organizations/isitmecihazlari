@@ -130,7 +130,7 @@ export default function UrunKatalogu() {
       priceTag: "Giriş",
       description: "16 Kanal, 4 Program, Temel Gürültü Baskılama, Feedback (Ötme) İptali, Konuşma Ayrıştırma, Manuel Ses Kontrolü, IP68 Nem ve Toz Koruması, Standart Yönsel Mikrofon, Veri Kaydı.",
       features: ["Gürültü Önleme", "IP68 Koruma", "Feedback İptali"],
-      image: "/images/products/btecihaz4.jpeg", 
+      image: "/images/products/kulak-arkasi-gri.jpg",
     },
     {
       id: 11,
@@ -139,7 +139,7 @@ export default function UrunKatalogu() {
       priceTag: "Orta",
       description: "32 Kanal, 6 Program, Bluetooth Bağlantısı (iOS & Android), Otomatik Ortam Tanıma, Rüzgar Gürültüsü Kesme, Tinnitus Terapisi, Çift Mikrofonlu Yönsel Odaklanma, Frekans Sıkıştırma.",
       features: ["Bluetooth", "Tinnitus Terapisi", "Akıllı Telefon Kontrolü"],
-      image: "/images/products/btecihaz5.jpeg",
+      image: "/images/products/kulak-arkasi-gri.jpg",
     },
     {
       id: 12,
@@ -148,7 +148,7 @@ export default function UrunKatalogu() {
       priceTag: "Premium",
       description: "48 Kanal, 12 Program, Binaural Senkronizasyon, 360° Uzamsal Ses Algısı, Yapay Zeka Destekli Gürültü Temizleme, HiFi Müzik Modu, Yankı Giderici, Ani Yüksek Ses Baskılama, Şarj Edilebilir.",
       features: ["Yapay Zeka", "360° Ses", "Şarj Edilebilir"],
-      image: "/images/products/btecihaz6.jpeg",
+      image: "/images/products/kulak-arkasi-gri.jpg",
     },
 
     {

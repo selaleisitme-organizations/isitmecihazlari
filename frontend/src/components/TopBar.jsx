@@ -1,14 +1,14 @@
 import { useEffect, useRef, useState } from "react";
-import { Calendar, ChevronDown, CirclePlus, Clock, House, MapPin, Menu, Phone, X } from "lucide-react";
+import { Calendar, ChevronDown, Clock, House, MapPin, Menu, Phone, X } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { Link, NavLink, useLocation } from "react-router-dom";
 import { ADDRESS, MAPS_URL, PHONE_DISPLAY, PHONE_LINK } from "../contact";
-import { MAIN_LINKS, MORE_LINKS, NAV_LINKS } from "../navigation";
+import { MAIN_LINKS, NAV_LINKS } from "../navigation";
 import { SantaHat } from "./ChristmasTheme";
 import LanguageSwitcher from "./LanguageSwitcher";
 
 const desktopLink = ({ isActive }) =>
-  `group flex flex-col items-center gap-1 whitespace-nowrap border-b-2 px-3 py-1.5 text-[13.5px] font-semibold transition-colors duration-200 ${
+  `group flex flex-col items-center gap-1 whitespace-nowrap border-b-2 px-[5px] py-1.5 text-[13px] font-semibold min-[1440px]:px-3 min-[1440px]:text-[13.5px] transition-colors duration-200 ${
     isActive ? "border-gold text-white" : "border-transparent text-white/80 hover:border-white/40 hover:text-white"
   }`;
 
@@ -17,8 +17,10 @@ const panelLink = ({ isActive }) =>
     isActive ? "bg-mist text-brand" : "text-brand hover:bg-mist"
   }`;
 
-function MoreMenu() {
+/** A top bar link that also opens a small menu with the pages under it. */
+function LinkWithMenu({ link }) {
   const { t } = useTranslation();
+  const { pathname } = useLocation();
   const [open, setOpen] = useState(false);
 
   return (
@@ -26,28 +28,29 @@ function MoreMenu() {
       className="relative"
       onPointerEnter={(e) => e.pointerType === "mouse" && setOpen(true)}
       onPointerLeave={(e) => e.pointerType === "mouse" && setOpen(false)}
+      onFocus={() => setOpen(true)}
       onBlur={(e) => !e.currentTarget.contains(e.relatedTarget) && setOpen(false)}
       onKeyDown={(e) => e.key === "Escape" && setOpen(false)}
     >
-      <button
-        type="button"
+      <Link
+        to={link.to}
         aria-expanded={open}
-        onClick={() => setOpen(true)}
-        className={desktopLink({ isActive: false }) + " cursor-pointer"}
+        onClick={() => setOpen(false)}
+        className={desktopLink({ isActive: link.children.some((child) => child.to === pathname) })}
       >
-        <CirclePlus className="h-5 w-5 text-gold" aria-hidden="true" />
+        <link.icon className="h-5 w-5 text-gold" aria-hidden="true" />
         <span className="flex items-center gap-0.5">
-          {t("navigation.more")}
+          {t(link.barLabel ?? link.label)}
           <ChevronDown className={`h-3.5 w-3.5 transition-transform ${open ? "rotate-180" : ""}`} aria-hidden="true" />
         </span>
-      </button>
+      </Link>
       {open && (
-        <div className="absolute end-0 top-full w-64 pt-2">
+        <div className="absolute start-0 top-full w-64 pt-2">
           <div className="rounded-xl border border-gray-100 bg-white p-2 shadow-xl">
-            {MORE_LINKS.map((link) => (
-              <NavLink key={link.to} to={link.to} className={panelLink} onClick={() => setOpen(false)}>
-                <link.icon className="h-5 w-5 text-brand-2" aria-hidden="true" />
-                {t(link.label)}
+            {link.children.map((child) => (
+              <NavLink key={child.to} to={child.to} className={panelLink} onClick={() => setOpen(false)}>
+                <child.icon className="h-5 w-5 text-brand-2" aria-hidden="true" />
+                {t(child.label)}
               </NavLink>
             ))}
           </div>
@@ -80,7 +83,7 @@ export default function TopBar() {
   return (
     <>
       <div className="hidden bg-brand-dark text-sm text-white/90 lg:block">
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-6 px-6 py-1.5">
+        <div className="mx-auto flex max-w-[90rem] items-center justify-between gap-6 px-6 py-1.5">
           <a href={MAPS_URL} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 underline-offset-4 hover:underline">
             <MapPin className="h-4 w-4 flex-none" aria-hidden="true" />
             <span lang="tr" dir="ltr">{ADDRESS}</span>
@@ -94,20 +97,23 @@ export default function TopBar() {
       </div>
 
       <header className="sticky top-0 z-50 border-b-2 border-gold/60 bg-brand shadow-md">
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-2 sm:px-6">
+        <div className="mx-auto flex max-w-[90rem] items-center justify-between gap-3 px-4 py-2 sm:px-6">
           <Link to="/" className="relative block flex-none" aria-label={t("navigation.home")}>
             <SantaHat />
             <img src="/images/logo-s-light.png" alt="Selale İşitme Cihazları" className="h-14 w-auto sm:h-16" />
           </Link>
 
-          <nav className="hidden items-center gap-0.5 xl:flex" aria-label={t("navigation.menu")}>
-            {MAIN_LINKS.map((link) => (
-              <NavLink key={link.to} to={link.to} end className={desktopLink}>
-                <link.icon className="h-5 w-5 text-gold" aria-hidden="true" />
-                {t(link.barLabel ?? link.label)}
-              </NavLink>
-            ))}
-            <MoreMenu />
+          <nav className="hidden items-center xl:flex" aria-label={t("navigation.menu")}>
+            {MAIN_LINKS.map((link) =>
+              link.children ? (
+                <LinkWithMenu key={link.to} link={link} />
+              ) : (
+                <NavLink key={link.to} to={link.to} end className={desktopLink}>
+                  <link.icon className="h-5 w-5 text-gold" aria-hidden="true" />
+                  {t(link.barLabel ?? link.label)}
+                </NavLink>
+              )
+            )}
           </nav>
 
           <div className="flex items-center gap-2 sm:gap-3">
@@ -127,14 +133,14 @@ export default function TopBar() {
             <a
               href={PHONE_LINK}
               aria-label={`${t("navigation.callUs")}: ${PHONE_DISPLAY}`}
-              className="group hidden items-center gap-2 whitespace-nowrap rounded-lg bg-accent px-4 py-2.5 font-bold text-white transition-colors hover:bg-accent-2 md:flex"
+              className="group hidden items-center gap-2 whitespace-nowrap rounded-lg bg-accent px-4 py-2.5 font-bold text-white transition-colors hover:bg-accent-2 md:flex xl:max-[1439px]:px-3 xl:max-[1439px]:text-[15px]"
             >
               <Phone className="h-4 w-4" aria-hidden="true" />
               <span dir="ltr">{PHONE_DISPLAY}</span>
             </a>
             <Link
               to="/randevu"
-              className="hidden items-center gap-2 whitespace-nowrap rounded-lg bg-accent px-5 py-2.5 font-bold text-white transition-colors hover:bg-accent-2 md:flex"
+              className="hidden items-center gap-2 whitespace-nowrap rounded-lg bg-accent px-5 py-2.5 font-bold text-white transition-colors hover:bg-accent-2 md:flex xl:max-[1439px]:px-3 xl:max-[1439px]:text-[15px]"
             >
               <Calendar className="h-4 w-4" aria-hidden="true" />
               {t("navigation.bookShort")}

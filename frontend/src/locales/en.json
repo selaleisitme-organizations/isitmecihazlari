@@ -27,11 +27,11 @@
     "phone": "0532 275 24 14",
     "email": "selalealagas@hotmail.com",
     "address": "Merkez Neighborhood, Sarıyer",
-    "earMould": "Custom Ear Moulds",
+    "accessories": "Accessories",
     "hearingTest": "Hearing Test at Our Clinic",
     "sgkShort": "SGK Support",
     "hearingTestShort": "Hearing Test",
-    "more": "More",
+    "rehabilitationShort": "Rehabilitation",
     "closeMenu": "Close menu",
     "call": "Call",
     "callUs": "Call us",
@@ -48,7 +48,7 @@
       "successRate": "Success Rate",
       "yearsExperience": "Years of Experience",
       "healthProfessional": "Healthcare Professional",
-      "healthProfessionalName": "Şelale Alağaş",
+      "healthProfessionalName": "Audiologist Şelale Alağaş",
       "patientsValue": "2500+",
       "successValue": "99%",
       "experienceValue": "35+"
@@ -937,6 +937,19 @@
     "reminder": "Start the new year with a hearing check.",
     "button": "Book an appointment",
     "close": "Close"
+  },
+  "accessoriesPage": {
+    "title": "Accessories",
+    "photos": {
+      "batteries": "Hearing aid batteries",
+      "receiver": "Hearing aid receiver",
+      "earTip": "Ear tip",
+      "filter": "Wax filter",
+      "tube": "Hearing aid tube",
+      "adaptor": "Tube adaptor",
+      "earhook": "Hearing aid earhook",
+      "clip": "Retention cord with clip"
+    }
   },
   "earMouldPage": {
     "eyebrow": "Selale Hearing Aids · Sarıyer",
