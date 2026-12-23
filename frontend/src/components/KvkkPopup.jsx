@@ -1,10 +1,6 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 
-// Other corner widgets (the new year greeting card) wait for this popup:
-// they look for the data-kvkk-popup element and listen for this event.
-export const KVKK_CLOSED_EVENT = "kvkk:closed";
-
 // Closing it is remembered on this device, so it does not come back on every page. The notice itself stays
 // available from the footer of every page.
 const KVKK_SEEN_KEY = "kvkkNoticeClosed";
@@ -35,14 +31,11 @@ export default function KvkkPopup() {
   const close = () => {
     rememberClosed();
     setVisible(false);
-    // lets other corner widgets take this corner
-    window.dispatchEvent(new Event(KVKK_CLOSED_EVENT));
   };
 
   return (
     // On phones: a slim strip directly above the contact bar (68px), so the page stays usable.
     <div
-      data-kvkk-popup
       className="fixed inset-x-2 bottom-[76px] z-40 rounded-xl border border-gray-200 bg-white p-3 shadow-2xl md:inset-x-auto md:bottom-6 md:left-6 md:w-[320px] md:rounded-2xl md:p-5"
     >
       <h2 className="mb-2 hidden text-lg font-bold text-blue-900 md:block">{t("kvkk.title")}</h2>

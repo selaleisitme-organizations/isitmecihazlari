@@ -3,7 +3,7 @@ import { BrowserRouter } from "react-router-dom";
 import AppRoutes from "./AppRoutes.jsx";
 import KvkkPopup from "./components/KvkkPopup.jsx";
 import SpecialDayPopup from "./components/SpecialDayPopup";
-import ChristmasTheme from "./components/ChristmasTheme";
+import Snow from "./components/Snow";
 
 function App() {
   return (
@@ -14,8 +14,8 @@ function App() {
       {/* Special‑day popup (shows once per session on configured dates) */}
       <SpecialDayPopup />
 
-      {/* New year theme: snow + greeting card, every year 6 Dec – 1 Jan */}
-      <ChristmasTheme />
+      {/* Snowfall, every year 6 Dec – 1 Jan */}
+      <Snow />
 
       {/* Main Router */}
       <BrowserRouter>

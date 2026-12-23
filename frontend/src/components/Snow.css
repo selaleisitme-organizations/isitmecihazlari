@@ -1,0 +1,50 @@
+/* ---------- Snowfall (all pages) ---------- */
+.snow {
+  position: fixed;
+  inset: 0;
+  z-index: 30; /* under the menu button, logo, popups and language switcher */
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.snow-flake {
+  position: absolute;
+  top: -12px;
+  border-radius: 50%;
+  background: #fff;
+  /* thin grey edge so flakes still show on the white sections */
+  box-shadow: 0 0 2px rgba(100, 116, 139, 0.55);
+  animation: snow-fall linear infinite;
+}
+
+@keyframes snow-fall {
+  0%   { transform: translate3d(0, -12px, 0); }
+  50%  { transform: translate3d(var(--drift), 50vh, 0); }
+  100% { transform: translate3d(0, 105vh, 0); }
+}
+
+/* ---------- Snow on the "Randevu Al" button ---------- */
+.snow-cap { position: relative; }
+
+/* a soft, uneven layer of snow resting on the top edge */
+.snow-cap::before {
+  content: "";
+  position: absolute;
+  left: 3px;
+  right: 3px;
+  top: -7px;
+  height: 12px;
+  background:
+    radial-gradient(ellipse 22% 70% at 18% 100%, #fff 98%, transparent) ,
+    radial-gradient(ellipse 30% 85% at 52% 100%, #fff 98%, transparent),
+    radial-gradient(ellipse 20% 60% at 85% 100%, #fff 98%, transparent),
+    linear-gradient(#fff, #fff) 0 100% / 100% 5px no-repeat;
+  border-radius: 0 0 4px 4px;
+  filter: drop-shadow(0 0 1.5px rgba(15, 23, 42, 0.45)); /* the edge that shows it on a light background */
+  pointer-events: none;
+}
+
+/* ---------- Respect "reduce motion" ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .snow { display: none; }
+}

@@ -4,7 +4,6 @@ import { useTranslation } from "react-i18next";
 import { Link, NavLink, useLocation } from "react-router-dom";
 import { ADDRESS, MAPS_URL, PHONE_DISPLAY, PHONE_LINK } from "../contact";
 import { MAIN_LINKS, NAV_LINKS } from "../navigation";
-import { SantaHat } from "./ChristmasTheme";
 import LanguageSwitcher from "./LanguageSwitcher";
 
 const desktopLink = ({ isActive }) =>
@@ -99,7 +98,6 @@ export default function TopBar() {
       <header className="sticky top-0 z-50 border-b-2 border-gold/60 bg-brand shadow-md">
         <div className="mx-auto flex max-w-[90rem] items-center justify-between gap-3 px-4 py-2 sm:px-6">
           <Link to="/" className="relative block flex-none" aria-label={t("navigation.home")}>
-            <SantaHat />
             <img src="/images/logo-s-light.png" alt="Selale İşitme Cihazları" className="h-14 w-auto sm:h-16" />
           </Link>
 

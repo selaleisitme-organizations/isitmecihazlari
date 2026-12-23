@@ -927,17 +927,10 @@
     {
       "month": 1,
       "day": 1,
-      "msg": "Happy New Year! 🎄"
+      "msg": "Happy New Year!"
     }
   ],
   "specialDayClose": "Close",
-  "christmasTheme": {
-    "title": "Happy New Year!",
-    "message": "Wishing you a healthy and peaceful new year.",
-    "reminder": "Start the new year with a hearing check.",
-    "button": "Book an appointment",
-    "close": "Close"
-  },
   "accessoriesPage": {
     "title": "Accessories",
     "photos": {

@@ -3,9 +3,9 @@ import { AudioLines, Award, Baby, BatteryCharging, BellRing, Bluetooth, Bone, Br
 import { useTranslation } from 'react-i18next';
 import SEO from '../components/SEO';
 import { Link } from 'react-router-dom';
-import { HeaderLights, useChristmasSeason } from '../components/ChristmasTheme';
 import CompanyName from '../components/CompanyName';
 import FaqAccordion from '../components/FaqAccordion';
+import { useSnowSeason } from '../components/Snow';
 import WhatsAppIcon from '../components/WhatsAppIcon';
 import { ADDRESS, EMAILS, MAPS_URL, PHONE_DISPLAY, PHONE_LINK, whatsappLink } from '../contact';
 import { BUSINESS, seoFor } from '../seo/pages';
@@ -25,7 +25,7 @@ const BENEFIT_ICONS = [Brain, HeartHandshake, Smile];
 
 export default function Anasayfa() {
   const { t } = useTranslation();
-  const christmasSeason = useChristmasSeason();
+  const snowSeason = useSnowSeason();
   const [currentTestImage, setCurrentTestImage] = useState(0);
   const [currentHeaderImage, setCurrentHeaderImage] = useState(0);
   const [currentCarouselIndex, setCurrentCarouselIndex] = useState(0);
@@ -170,7 +170,7 @@ const structuredData = {
                 </ul>
 
                 <div className="mt-8 flex flex-col justify-center gap-4 sm:flex-row lg:justify-start">
-                  <Link to="/randevu" className={`${christmasSeason ? 'xmas-snowcap ' : ''}group bg-accent text-white font-bold py-4 px-8 rounded-lg transition-colors hover:bg-accent-2 flex items-center justify-center gap-2 shadow-md`}>
+                  <Link to="/randevu" className={`${snowSeason ? 'snow-cap ' : ''}group bg-accent text-white font-bold py-4 px-8 rounded-lg transition-colors hover:bg-accent-2 flex items-center justify-center gap-2 shadow-md`}>
                     {t("anasayfa.bottomCta.button")}
                     <ChevronRight className="w-5 h-5 group-hover:translate-x-1 transition rtl:rotate-180" aria-hidden="true" />
                   </Link>
@@ -209,9 +209,6 @@ const structuredData = {
               </div>
             </div>
           </header>
-
-          {/* New year stripe + string lights (every year 6 Dec – 1 Jan) */}
-          <HeaderLights />
 
           {/* Stats Section */}
           <section className="bg-brand py-10 text-white">
